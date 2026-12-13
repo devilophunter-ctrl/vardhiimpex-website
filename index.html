@@ -1040,7 +1040,7 @@ img.t-img { display: block; }
       rs.forEach(function (r) { var c = document.createElement('button'); c.type = 'button'; c.className = 't-chip'; c.innerHTML = '₹' + r + '/kg<span>+ add</span>'; c.onclick = function () { add(k, 1, r); if (dlg.close) dlg.close(); }; box.appendChild(c); });
     }); });
     var tk = document.querySelector('.ticker-track');
-    if (tk) { var html = ''; RATES.items.forEach(function (it) { var pr = P[it[0]]; if (pr && it[1].length) html += '<span>' + pr.name.replace(/ \(.*\)/, '') + '<b>₹' + Math.min.apply(null, it[1]) + (it[1].length > 1 ? '+' : '') + '/kg</b></span>'; }); tk.innerHTML = html + html; }
+    if (tk) { var html = ''; RATES.items.forEach(function (it) { var pr = P[it[0]]; if (pr) html += '<span>' + pr.name.replace(/ \(.*\)/, '') + '</span>'; }); tk.innerHTML = html + html; }
   })();
 
   // count-up numbers in About
