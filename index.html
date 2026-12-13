@@ -463,14 +463,33 @@ img.t-img { display: block; }
 .o-est { margin: 0; font: 600 15px var(--sans); color: var(--gold); }
 .o-est small { display: block; font-weight: 400; color: rgba(244,239,227,.6); font-size: 12px; }
 @media (max-width: 760px) { .t-list { grid-template-columns: 1fr; } .t-from { font-size: 20px; } .t-row { grid-template-columns: 60px 1fr auto; } .t-img { width: 60px; height: 60px; } .t-chips { grid-column: 1 / -1; } }
+
+/* ---- v10 ---- */
+.live { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #1FA855; margin-right: 10px; vertical-align: 1px; box-shadow: 0 0 0 0 rgba(31,168,85,.5); animation: pulse 2s infinite; }
+@keyframes pulse { 70% { box-shadow: 0 0 0 10px rgba(31,168,85,0); } 100% { box-shadow: 0 0 0 0 rgba(31,168,85,0); } }
+.t-tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.t-cats { display: flex; flex-wrap: wrap; gap: 8px; }
+.t-cat { border: 1px solid var(--rule); background: transparent; color: var(--green); border-radius: 999px; padding: 9px 16px; font: 600 14px var(--sans); cursor: pointer; }
+.t-cat.on { background: var(--green); color: var(--ivory); border-color: var(--green); }
+.dlg-rates { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 14px; }
+.dlg-rates .t-chip { font-size: 15px; }
+.dlg-rates p { margin: 0; font-size: 14px; color: var(--muted); }
+.fl-r { display: none; }
+.ticker span b { font-family: var(--sans); font-weight: 600; font-size: 16px; margin-left: 8px; }
+@media (max-width: 760px) {
+  .float-list { left: 12px; right: 78px; bottom: 16px; justify-content: center; }
+  .fl-l { display: none; }
+  .fl-r { display: inline; }
+  .t-tools input { max-width: none; }
+}
 </style>
 </head>
 <body>
 <header class="site-head" id="head">
 <div class="wrap bar">
 <a class="brand" href="#top" aria-label="Vardhi Impex, home"><img decoding="async" src="images/logo-wordmark.svg" alt="vardhiimpex" width="190" height="32"></a>
-<nav aria-label="Main"><ul class="nav"><li><a href="#products">Products</a></li><li><a href="#today">Today's rates</a></li><li><a href="#rates">Order list</a></li><li><a href="#export">Export</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul></nav>
-<a class="btn btn-gold head-cta" href="https://wa.me/919042068665?text=Hi%20Vardhi%20Impex%2C%20please%20share%20today%27s%20rates.">Request rates</a>
+<nav aria-label="Main"><ul class="nav"><li><a href="#today">Today's rates</a></li><li><a href="#rates">Order list</a></li><li><a href="#products">Products</a></li><li><a href="#export">Export</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+<a class="btn btn-gold head-cta" href="#today">Order now</a>
 </div>
 </header>
 
@@ -481,7 +500,7 @@ img.t-img { display: block; }
 <p class="eyebrow">Established 2011 · Sowcarpet, Chennai</p>
 <h1><span class="line">Pulses,</span><span class="line">Grains <em>&amp;</em></span><span class="line">Lentils</span></h1>
 <p class="lead">Wholesale supplier of Indian pulses, grains and lentils since 2011. Every lot is graded for size, colour and cleanliness, packed in exact-weight 30&nbsp;kg and 50&nbsp;kg bags, and dispatched to traders, retailers, hotels and caterers across India, with export from Chennai port.</p>
-<div class="actions"><a class="btn btn-gold" href="https://wa.me/919042068665?text=Hi%20Vardhi%20Impex%2C%20please%20share%20today%27s%20rates.">Request today’s rates</a><a class="btn btn-ghost" href="#today">See today’s rates</a></div>
+<div class="actions"><a class="btn btn-gold" href="#today">See today’s rates &amp; order</a><a class="btn btn-ghost" href="https://wa.me/919042068665?text=Hi%20Vardhi%20Impex%2C%20I%20want%20to%20place%20an%20order.">Order on WhatsApp</a></div>
 <div class="hero-stats"><div><b>Est. 2011</b><span>Sowcarpet, Chennai</span></div><div><b>30 &amp; 50 kg</b><span>Bag formats</span></div><div><b>15+ years</b><span>In the grain trade</span></div></div>
 </div>
 <div class="wall" aria-hidden="true"><div class="wall-col"><div class="wall-track"><img decoding="async" src="images/green-moong.jpg" alt="" width="600" height="600"><img decoding="async" src="images/desi-chana.jpg" alt="" width="600" height="600"><img decoding="async" src="images/urad-white.jpg" alt="" width="600" height="600"><img decoding="async" src="images/raw-groundnut.jpg" alt="" width="600" height="600"><img decoding="async" src="images/mochai.jpg" alt="" width="600" height="600"><img decoding="async" src="images/red-kidney.jpg" alt="" width="600" height="600"><img decoding="async" src="images/black-eye.jpg" alt="" width="600" height="600"><img decoding="async" src="images/green-moong.jpg" alt="" width="600" height="600"><img decoding="async" src="images/desi-chana.jpg" alt="" width="600" height="600"><img decoding="async" src="images/urad-white.jpg" alt="" width="600" height="600"><img decoding="async" src="images/raw-groundnut.jpg" alt="" width="600" height="600"><img decoding="async" src="images/mochai.jpg" alt="" width="600" height="600"><img decoding="async" src="images/red-kidney.jpg" alt="" width="600" height="600"><img decoding="async" src="images/black-eye.jpg" alt="" width="600" height="600"></div></div><div class="wall-col"><div class="wall-track"><img decoding="async" src="images/moong-split.jpg" alt="" width="600" height="600"><img decoding="async" src="images/black-urad.jpg" alt="" width="600" height="600"><img decoding="async" src="images/white-peas.jpg" alt="" width="600" height="600"><img decoding="async" src="images/double-beans.jpg" alt="" width="600" height="600"><img decoding="async" src="images/red-masoor.jpg" alt="" width="600" height="600"><img decoding="async" src="images/white-kidney.jpg" alt="" width="600" height="600"><img decoding="async" src="images/red-eye.jpg" alt="" width="600" height="600"><img decoding="async" src="images/moong-split.jpg" alt="" width="600" height="600"><img decoding="async" src="images/black-urad.jpg" alt="" width="600" height="600"><img decoding="async" src="images/white-peas.jpg" alt="" width="600" height="600"><img decoding="async" src="images/double-beans.jpg" alt="" width="600" height="600"><img decoding="async" src="images/red-masoor.jpg" alt="" width="600" height="600"><img decoding="async" src="images/white-kidney.jpg" alt="" width="600" height="600"><img decoding="async" src="images/red-eye.jpg" alt="" width="600" height="600"></div></div><div class="wall-col"><div class="wall-track"><img decoding="async" src="images/chickpeas.jpg" alt="" width="600" height="600"><img decoding="async" src="images/urad-split.jpg" alt="" width="600" height="600"><img decoding="async" src="images/green-peas.jpg" alt="" width="600" height="600"><img decoding="async" src="images/white-pea-beans.jpg" alt="" width="600" height="600"><img decoding="async" src="images/black-masoor.jpg" alt="" width="600" height="600"><img decoding="async" src="images/kollu.jpg" alt="" width="600" height="600"><img decoding="async" src="images/chickpeas.jpg" alt="" width="600" height="600"><img decoding="async" src="images/urad-split.jpg" alt="" width="600" height="600"><img decoding="async" src="images/green-peas.jpg" alt="" width="600" height="600"><img decoding="async" src="images/white-pea-beans.jpg" alt="" width="600" height="600"><img decoding="async" src="images/black-masoor.jpg" alt="" width="600" height="600"><img decoding="async" src="images/kollu.jpg" alt="" width="600" height="600"></div></div></div>
@@ -494,6 +513,82 @@ img.t-img { display: block; }
 <div class="ticker" aria-hidden="true"><div class="ticker-track"><span>Green Mung Beans</span><span>Split Green Mung (Chilka Moong)</span><span>Kabuli Chickpeas</span><span>Desi Chickpeas (Bengal Gram)</span><span>Black Matpe Beans (Whole Urad)</span><span>Split Black Matpe (Urad Chilka)</span><span>White Urad Dal (Badha Uland)</span><span>Dried White Peas</span><span>Dried Green Peas</span><span>Raw Peanut Kernels</span><span>Lima Beans (Double Beans)</span><span>Navy Beans (White Pea Beans)</span><span>Lablab Beans (Mochai)</span><span>Split Red Lentils (Masoor Dal)</span><span>Whole Black Lentils (Masoor)</span><span>Red Kidney Beans (Rajma)</span><span>Light Speckled Kidney Beans (Chitra Rajma)</span><span>Black-Eyed Beans (Karamani)</span><span>Red Cowpeas (Red Karamani)</span><span>Horse Gram (Kollu)</span><span>Green Moong</span><span>Green Moong Dal</span><span>Chickpeas</span><span>Desi Chana</span><span>Black Urad</span><span>Black Urad Dal</span><span>Badha Uland</span><span>White Peas</span><span>Green Peas</span><span>Raw Groundnut</span><span>Double Beans</span><span>White Pea Beans</span><span>Mochai (Rangoon)</span><span>Red Masoor</span><span>Black Masoor</span><span>Red Kidney Beans</span><span>White Kidney Beans</span><span>Black Eye Beans</span><span>Red Eye Beans</span><span>Kollu (Horse Gram)</span></div></div>
 
 
+
+
+
+<dialog id="dlg" aria-labelledby="dlg-title">
+<button class="dlg-close" type="button" id="dlg-close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<div class="dlg">
+<img decoding="async" id="dlg-img" src="images/green-moong.jpg" alt="">
+<div class="dlg-body">
+<p class="eyebrow" id="dlg-cat"></p>
+<h3 id="dlg-title"></h3>
+<p class="dlg-langs" id="dlg-langs"></p>
+<p class="dlg-desc" id="dlg-desc"></p>
+<dl><div><dt>English</dt><dd id="dlg-en"></dd></div><div><dt>Packing</dt><dd id="dlg-pack"></dd></div><div><dt>Best for</dt><dd id="dlg-best"></dd></div></dl>
+<div class="dlg-rates" id="dlg-rates"></div>
+<div class="dlg-actions"><button class="btn btn-gold" type="button" id="dlg-add">Add to order list</button></div>
+</div>
+</div>
+</dialog>
+
+
+
+
+
+
+<section id="today" class="today">
+<div class="wrap">
+<div class="sec-head reveal"><div><p class="eyebrow">Updated every morning</p><h2>Today’s rates <span class="t-date"><i class="live"></i><span id="t-date"></span></span></h2></div><p>Rates per kg, ex-godown Sowcarpet, Chennai. Where a product has more than one rate, each is a different size or grade. Tap a rate to add it to your order list.</p></div>
+<div class="t-tools"><input id="t-search" type="search" placeholder="Search a product…" aria-label="Search today's rates"><div class="t-cats" role="group" aria-label="Filter rates"><button type="button" class="t-cat on" data-c="all">All</button><button type="button" class="t-cat" data-c="Whole pulses">Whole</button><button type="button" class="t-cat" data-c="Dals">Dals</button><button type="button" class="t-cat" data-c="Beans & cowpeas">Beans</button><button type="button" class="t-cat" data-c="Peas, lentils & groundnut">Peas &amp; nuts</button></div></div>
+<ul class="t-list" id="t-list"></ul>
+<p class="t-note">Rates change daily with the market. Your final rate, and delivery charges if any, are confirmed on WhatsApp before billing.</p>
+</div>
+</section>
+<section id="rates">
+<div class="wrap">
+<div class="sec-head reveal"><div><p class="eyebrow">Order in minutes</p><h2>Make your order list, send it in one message</h2></div><p>Prices follow the market every day. Add the varieties and bags you need, and we reply on WhatsApp with today’s rate. One bag or many, every order is welcome.</p></div>
+<div class="rates-grid">
+<div class="how reveal">
+<h3 class="how-title">How ordering works</h3>
+<ol class="steps">
+<li><div><strong>Send your order list</strong><p>Add products and bags here, or simply WhatsApp us on +91 90420 68665.</p></div></li>
+<li><div><strong>Receive today’s rate</strong><p>We reply on WhatsApp with the day’s price for your list.</p></div></li>
+<li><div><strong>Confirm, and get your bill</strong><p>Once you confirm, we send the bill for your order.</p></div></li>
+<li><div><strong>Pay and share the screenshot</strong><p>Pay by UPI or bank transfer and share the payment screenshot on WhatsApp.</p></div></li>
+<li><div><strong>Dispatch</strong><p>Your bags are loaded and dispatched from Sowcarpet, with delivery across India.</p></div></li>
+</ol>
+<div class="facts">
+<div><b>30 kg</b><span>Standard bag</span></div>
+<div><b>50 kg</b><span>Groundnut, mochai, urad gundu &amp; badha uland</span></div>
+<div><b>India</b><span>Delivery across the country</span></div>
+</div>
+</div>
+<form class="form reveal" id="enq" novalidate>
+<h3>Your order list</h3>
+<div class="add-row">
+<label for="f-product">Product<select id="f-product"></select></label>
+<label for="f-qty" class="qty-l">Bags<input id="f-qty" type="number" inputmode="numeric" min="1" value="1"></label>
+<button class="btn btn-gold add-btn" type="button" id="f-add">Add</button>
+</div>
+<ul class="olist" id="olist" aria-live="polite"></ul>
+<p class="o-est" id="o-est" hidden></p>
+<p class="olist-empty" id="olist-empty">Your list is empty. Add a product above, or tap <b>Add to order list</b> on any product.</p>
+<div class="row2">
+<label for="f-city">Delivery to (city) *<input id="f-city" placeholder="e.g. Madurai" autocomplete="address-level2" required aria-required="true"></label>
+<label for="f-name">Shop name *<input id="f-name" placeholder="Your shop / business name" autocomplete="organization" required aria-required="true"></label>
+</div>
+<a class="btn btn-gold send-btn is-off" id="f-send" href="https://wa.me/919042068665" aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg>Send order list on WhatsApp</a>
+<p class="f-err" id="f-err" hidden></p>
+<p class="note">Opens WhatsApp with your full list ready for +91 90420 68665. We reply with today’s rate.</p>
+</form>
+</div>
+<div class="community reveal" data-link="community" hidden>
+<div><p class="eyebrow">WhatsApp Community</p><h3>Daily stock updates &amp; new arrivals</h3><p>Join our WhatsApp Community to see what’s in stock every day.</p></div>
+<div class="comm-right"><img class="comm-qr" src="images/community-qr.png" alt="QR code to join the Vardhi Impex WhatsApp Community" width="120" height="120" loading="lazy"><a class="btn btn-gold" data-href="community" href="#">Join the community</a></div>
+</div>
+</div>
+</section>
 <section class="heritage" aria-labelledby="heritage-title">
 <div class="wrap heritage-grid">
 <div class="heritage-num reveal" aria-hidden="true">15<span>+</span></div>
@@ -510,6 +605,18 @@ img.t-img { display: block; }
 </div>
 <div class="heritage-marks"><span><b>2011</b>Established</span><span><b>15+</b>years of trade</span><span><b>3</b>godowns in Sowcarpet</span><span><b>GST</b>Registered · <em class="mono">33AESPC1541C1Z2</em></span></div>
 </div>
+</div>
+</section>
+<section class="standard">
+<div class="wrap">
+<div class="sec-head reveal"><div><p class="eyebrow">The Vardhi standard</p><h2>Quality you can trust</h2></div><p>Four principles guide every consignment we dispatch, from the first bag to the last.</p></div>
+<div class="pillars">
+<div class="pillar reveal"><b>01</b><h3>Discerning selection</h3><p>Every lot is assessed for size, colour and cleanliness before it leaves Sowcarpet.</p></div>
+<div class="pillar reveal"><b>02</b><h3>Exact weight</h3><p>Uniform 30 kg bags, with 50 kg formats for raw groundnut and mochai.</p></div>
+<div class="pillar reveal"><b>03</b><h3>Dependable supply</h3><p>Consistent availability for recurring orders, delivered across India.</p></div>
+<div class="pillar reveal"><b>04</b><h3>Transparent dealing</h3><p>Clear daily pricing and courteous, straightforward service on every order.</p></div>
+</div>
+<div class="praise reveal"><p class="praise-lead">Since 2011, built on repeat business and word of mouth.</p><p class="praise-sub">Across our counter in Sowcarpet, customers tell us they return for three things:</p><ul><li><b>Consistent quality</b><span>The same grade, lot after lot</span></li><li><b>Exact weight</b><span>Every bag a full 30 or 50 kg</span></li><li><b>Fair, transparent rates</b><span>Quoted fresh with the market each day</span></li></ul></div>
 </div>
 </section>
 <section id="products">
@@ -688,88 +795,6 @@ img.t-img { display: block; }
 <div class="source reveal"><div><p class="eyebrow">Bespoke sourcing</p><p class="source-t">Need a variety not listed here?</p><p class="source-s">Through our network in Chennai’s grain market, we source pulses, grains and lentils to your specification, quantity and destination.</p></div><a class="btn btn-dark" href="https://wa.me/919042068665?text=Hi%20Vardhi%20Impex%2C%20I%20am%20looking%20for%20a%20variety%20not%20listed%20on%20your%20website%3A%20">Share your requirement</a></div>
 </div>
 </section>
-
-<dialog id="dlg" aria-labelledby="dlg-title">
-<button class="dlg-close" type="button" id="dlg-close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-<div class="dlg">
-<img decoding="async" id="dlg-img" src="images/green-moong.jpg" alt="">
-<div class="dlg-body">
-<p class="eyebrow" id="dlg-cat"></p>
-<h3 id="dlg-title"></h3>
-<p class="dlg-langs" id="dlg-langs"></p>
-<p class="dlg-desc" id="dlg-desc"></p>
-<dl><div><dt>English</dt><dd id="dlg-en"></dd></div><div><dt>Packing</dt><dd id="dlg-pack"></dd></div><div><dt>Best for</dt><dd id="dlg-best"></dd></div></dl>
-<div class="dlg-actions"><button class="btn btn-gold" type="button" id="dlg-add">Add to order list</button><a class="btn btn-dark" id="dlg-wa" href="https://wa.me/919042068665?text=Hi%20Vardhi%20Impex%2C%20please%20share%20today%27s%20rates.">Request today’s rate</a></div>
-</div>
-</div>
-</dialog>
-
-<section class="standard">
-<div class="wrap">
-<div class="sec-head reveal"><div><p class="eyebrow">The Vardhi standard</p><h2>Quality you can trust</h2></div><p>Four principles guide every consignment we dispatch, from the first bag to the last.</p></div>
-<div class="pillars">
-<div class="pillar reveal"><b>01</b><h3>Discerning selection</h3><p>Every lot is assessed for size, colour and cleanliness before it leaves Sowcarpet.</p></div>
-<div class="pillar reveal"><b>02</b><h3>Exact weight</h3><p>Uniform 30 kg bags, with 50 kg formats for raw groundnut and mochai.</p></div>
-<div class="pillar reveal"><b>03</b><h3>Dependable supply</h3><p>Consistent availability for recurring orders, delivered across India.</p></div>
-<div class="pillar reveal"><b>04</b><h3>Transparent dealing</h3><p>Clear daily pricing and courteous, straightforward service on every order.</p></div>
-</div>
-<div class="praise reveal"><p class="praise-lead">Since 2011, built on repeat business and word of mouth.</p><p class="praise-sub">Across our counter in Sowcarpet, customers tell us they return for three things:</p><ul><li><b>Consistent quality</b><span>The same grade, lot after lot</span></li><li><b>Exact weight</b><span>Every bag a full 30 or 50 kg</span></li><li><b>Fair, transparent rates</b><span>Quoted fresh with the market each day</span></li></ul></div>
-</div>
-</section>
-
-<section id="today" class="today">
-<div class="wrap">
-<div class="sec-head reveal"><div><p class="eyebrow">Updated every morning</p><h2>Today’s rates <span class="t-date" id="t-date"></span></h2></div><p>Rates per kg, ex-godown Sowcarpet, Chennai. Where a product has more than one rate, each is a different size or grade. Tap a rate to add it to your order list.</p></div>
-<div class="t-tools"><input id="t-search" type="search" placeholder="Search a product…" aria-label="Search today's rates"></div>
-<ul class="t-list" id="t-list"></ul>
-<p class="t-note">Rates change daily with the market. Your final rate, and delivery charges if any, are confirmed on WhatsApp before billing.</p>
-</div>
-</section>
-<section id="rates">
-<div class="wrap">
-<div class="sec-head reveal"><div><p class="eyebrow">Order in minutes</p><h2>Make your order list, send it in one message</h2></div><p>Prices follow the market every day. Add the varieties and bags you need, and we reply on WhatsApp with today’s rate. One bag or many, every order is welcome.</p></div>
-<div class="rates-grid">
-<div class="how reveal">
-<h3 class="how-title">How ordering works</h3>
-<ol class="steps">
-<li><div><strong>Send your order list</strong><p>Add products and bags here, or simply WhatsApp us on +91 90420 68665.</p></div></li>
-<li><div><strong>Receive today’s rate</strong><p>We reply on WhatsApp with the day’s price for your list.</p></div></li>
-<li><div><strong>Confirm, and get your bill</strong><p>Once you confirm, we send the bill for your order.</p></div></li>
-<li><div><strong>Pay and share the screenshot</strong><p>Pay by UPI or bank transfer and share the payment screenshot on WhatsApp.</p></div></li>
-<li><div><strong>Dispatch</strong><p>Your bags are loaded and dispatched from Sowcarpet, with delivery across India.</p></div></li>
-</ol>
-<div class="facts">
-<div><b>30 kg</b><span>Standard bag</span></div>
-<div><b>50 kg</b><span>Groundnut, mochai, urad gundu &amp; badha uland</span></div>
-<div><b>India</b><span>Delivery across the country</span></div>
-</div>
-</div>
-<form class="form reveal" id="enq" novalidate>
-<h3>Your order list</h3>
-<div class="add-row">
-<label for="f-product">Product<select id="f-product"></select></label>
-<label for="f-qty" class="qty-l">Bags<input id="f-qty" type="number" inputmode="numeric" min="1" value="1"></label>
-<button class="btn btn-gold add-btn" type="button" id="f-add">Add</button>
-</div>
-<ul class="olist" id="olist" aria-live="polite"></ul>
-<p class="o-est" id="o-est" hidden></p>
-<p class="olist-empty" id="olist-empty">Your list is empty. Add a product above, or tap <b>Add to order list</b> on any product.</p>
-<div class="row2">
-<label for="f-city">Delivery to (city) *<input id="f-city" placeholder="e.g. Madurai" autocomplete="address-level2" required aria-required="true"></label>
-<label for="f-name">Shop name *<input id="f-name" placeholder="Your shop / business name" autocomplete="organization" required aria-required="true"></label>
-</div>
-<a class="btn btn-gold send-btn is-off" id="f-send" href="https://wa.me/919042068665" aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg>Send order list on WhatsApp</a>
-<p class="f-err" id="f-err" hidden></p>
-<p class="note">Opens WhatsApp with your full list ready for +91 90420 68665. We reply with today’s rate.</p>
-</form>
-</div>
-<div class="community reveal" data-link="community" hidden>
-<div><p class="eyebrow">WhatsApp Community</p><h3>Daily stock updates &amp; new arrivals</h3><p>Join our WhatsApp Community to see what’s in stock every day.</p></div>
-<div class="comm-right"><img class="comm-qr" src="images/community-qr.png" alt="QR code to join the Vardhi Impex WhatsApp Community" width="120" height="120" loading="lazy"><a class="btn btn-gold" data-href="community" href="#">Join the community</a></div>
-</div>
-</div>
-</section>
-
 <section id="export" class="export">
 <div class="wrap">
 <div class="sec-head reveal"><div><p class="eyebrow">Global trade</p><h2>Export from India</h2></div><p>Indian-origin pulses, beans and lentils for importers, packers and food manufacturers, shipped from the Port of Chennai.</p></div>
@@ -779,7 +804,7 @@ img.t-img { display: block; }
 <div class="reveal"><h3>Quality</h3><ul><li>Varieties beyond our collection sourced on request</li><li>Cleaned and graded lots</li><li>Specifications per contract</li><li>Pre-shipment samples on request</li></ul></div>
 <div class="reveal"><h3>Documents</h3><ul><li>Invoice &amp; packing list</li><li>Bill of lading</li><li>Certificate of origin</li><li>Phytosanitary &amp; fumigation</li></ul></div>
 </div>
-<div class="export-cta reveal"><div><span>Share your requirement</span><a class="mail" href="mailto:chandrakanthmutha@gmail.com">chandrakanthmutha@gmail.com</a></div><a class="btn btn-gold" href="https://wa.me/919042068665?text=Hi%20Vardhi%20Impex%2C%20please%20share%20today%27s%20rates.">Speak to our export desk</a></div>
+<div class="export-cta reveal"><div><span>Share your requirement</span><a class="mail" href="mailto:chandrakanthmutha@gmail.com">chandrakanthmutha@gmail.com</a></div><a class="btn btn-gold" href="https://wa.me/919042068665?text=Hi%20Vardhi%20Impex%2C%20I%20want%20to%20place%20an%20order.">Speak to our export desk</a></div>
 </div>
 </section>
 
@@ -841,14 +866,14 @@ img.t-img { display: block; }
 <div class="foot-mark"><img decoding="async" src="images/logo-wordmark.svg" alt="vardhiimpex" width="760" height="128"></div>
 <div class="foot-row">
 <span>© Vardhi Impex · Est. 2011 · Merchants of pulses, grains &amp; lentils · Sowcarpet, Chennai, India · GSTIN 33AESPC1541C1Z2</span>
-<span><a href="https://www.instagram.com/vardhi.impex/">Instagram</a> · <a data-href="facebook" data-link="facebook" hidden href="#">Facebook ·</a> <a href="https://wa.me/919042068665?text=Hi%20Vardhi%20Impex%2C%20please%20share%20today%27s%20rates.">WhatsApp</a> · <a href="mailto:chandrakanthmutha@gmail.com">Email</a></span>
+<span><a href="https://www.instagram.com/vardhi.impex/">Instagram</a> · <a data-href="facebook" data-link="facebook" hidden href="#">Facebook ·</a> <a href="https://wa.me/919042068665?text=Hi%20Vardhi%20Impex%2C%20I%20want%20to%20place%20an%20order.">WhatsApp</a> · <a href="mailto:chandrakanthmutha@gmail.com">Email</a></span>
 </div>
 </div>
 </footer>
 
-<a class="float-list" id="float-list" href="#rates" hidden>Order list <b id="float-n">0</b></a>
+<a class="float-list" id="float-list" href="#rates" hidden><span class="fl-l">Order list</span> <b id="float-n">0</b><span class="fl-r">bags · Review &amp; send →</span></a>
 <div class="toast" id="toast" role="status"></div>
-<a class="float-wa" href="https://wa.me/919042068665?text=Hi%20Vardhi%20Impex%2C%20please%20share%20today%27s%20rates." aria-label="Chat with Vardhi Impex on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg></a>
+<a class="float-wa" href="https://wa.me/919042068665?text=Hi%20Vardhi%20Impex%2C%20I%20want%20to%20place%20an%20order." aria-label="Chat with Vardhi Impex on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg></a>
 
 <script>
 (function () {
@@ -887,7 +912,6 @@ img.t-img { display: block; }
       $('dlg-langs').textContent = d.hi + ' · ' + d.ta;
       $('dlg-desc').textContent = d.desc;
       $('dlg-en').textContent = d.en; $('dlg-pack').textContent = d.pack; $('dlg-best').textContent = d.best;
-      $('dlg-wa').href = wa("Hi Vardhi Impex, please share today's rate for " + d.name + '.');
       if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
     });
   });
@@ -980,7 +1004,7 @@ img.t-img { display: block; }
     var ul = $('t-list');
     RATES.items.forEach(function (it) {
       var k = it[0], rs = it[1], pr = P[k]; if (!pr) return;
-      var li = document.createElement('li'); li.className = 't-row'; li.dataset.q = (pr.name + ' ' + (pr.ta || '') + ' ' + (pr.hi || '')).toLowerCase();
+      var li = document.createElement('li'); li.className = 't-row'; li.dataset.cat = pr.cat || ''; li.dataset.q = (pr.name + ' ' + (pr.ta || '') + ' ' + (pr.hi || '')).toLowerCase();
       var hasImg = !EXTRA[k] || EXTRA[k].img;
       var th = document.createElement(hasImg ? 'img' : 'span'); th.className = 't-img';
       if (hasImg) { th.src = 'images/' + k + '.jpg'; th.alt = pr.name; th.loading = 'lazy'; th.decoding = 'async'; th.width = 72; th.height = 72; } else { th.textContent = 'Photo soon'; }
@@ -999,9 +1023,25 @@ img.t-img { display: block; }
       }
       ul.appendChild(li);
     });
-    $('t-search').addEventListener('input', function () { var q = this.value.trim().toLowerCase(); ul.querySelectorAll('.t-row').forEach(function (li) { li.hidden = q && li.dataset.q.indexOf(q) < 0; }); });
   })();
 
+
+
+  // ---- v10: rate filters, dialog rates, rate ticker ----
+  (function () {
+    var cur = 'all';
+    function apply() { var q = ($('t-search').value || '').trim().toLowerCase(); document.querySelectorAll('#t-list .t-row').forEach(function (li) { var okc = cur === 'all' || li.dataset.cat === cur; var okq = !q || li.dataset.q.indexOf(q) >= 0; li.hidden = !(okc && okq); }); }
+    document.querySelectorAll('.t-cat').forEach(function (b) { b.addEventListener('click', function () { cur = b.dataset.c; document.querySelectorAll('.t-cat').forEach(function (x) { x.classList.toggle('on', x === b); }); apply(); }); });
+    $('t-search').addEventListener('input', apply);
+    var RM = {}; RATES.items.forEach(function (it) { RM[it[0]] = it[1]; });
+    document.querySelectorAll('.card-btn').forEach(function (b) { b.addEventListener('click', function () {
+      var k = b.dataset.k, box = $('dlg-rates'), rs = RM[k] || []; box.innerHTML = '';
+      if (!rs.length) { box.innerHTML = '<p>Today’s rate on request · tap Add to order list</p>'; return; }
+      rs.forEach(function (r) { var c = document.createElement('button'); c.type = 'button'; c.className = 't-chip'; c.innerHTML = '₹' + r + '/kg<span>+ add</span>'; c.onclick = function () { add(k, 1, r); if (dlg.close) dlg.close(); }; box.appendChild(c); });
+    }); });
+    var tk = document.querySelector('.ticker-track');
+    if (tk) { var html = ''; RATES.items.forEach(function (it) { var pr = P[it[0]]; if (pr && it[1].length) html += '<span>' + pr.name.replace(/ \(.*\)/, '') + '<b>₹' + Math.min.apply(null, it[1]) + (it[1].length > 1 ? '+' : '') + '/kg</b></span>'; }); tk.innerHTML = html + html; }
+  })();
 
   // count-up numbers in About
   var counted = false;
