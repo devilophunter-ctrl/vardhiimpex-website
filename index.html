@@ -162,6 +162,7 @@ section { padding: 120px 0; }
 .card-btn { all: unset; display: flex; flex-direction: column; cursor: pointer; width: 100%; }
 .card-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 6px; border-radius: 4px; }
 .card-img { display: block; overflow: hidden; border-radius: 4px; background: #fff; aspect-ratio: 1; position: relative; }
+.card-ph { display: grid; place-items: center; width: 100%; height: 100%; font: 500 13px var(--sans); color: var(--muted); background: var(--ivory); }
 .card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
 .card-img::after { content: "Discover"; position: absolute; left: 12px; bottom: 12px; padding: 7px 14px; border-radius: 999px; background: rgba(22,41,29,.9); color: var(--ivory); font: 500 12px var(--sans); letter-spacing: .04em; opacity: 0; transform: translateY(6px); transition: opacity .35s, transform .35s var(--ease); }
 .card-btn:hover .card-img img { transform: scale(1.06); }
@@ -511,7 +512,7 @@ img.t-img { display: block; }
 <section id="products">
 <div class="wrap">
 <div class="sec-head reveal"><div><p class="eyebrow">The collection</p><h2>Our signature collection, one uncompromising standard</h2></div><p>Explore each variety with its English, Hindi and Tamil names, packing format and culinary uses. Seeking a variety not listed here? We source it to your specification.</p></div>
-<div class="chips" role="group" aria-label="Filter products"><button class="chip" aria-pressed="true" data-f="all" type="button">All varieties</button><button class="chip" aria-pressed="false" data-f="whole" type="button">Whole pulses <sup>6</sup></button><button class="chip" aria-pressed="false" data-f="dal" type="button">Dals <sup>4</sup></button><button class="chip" aria-pressed="false" data-f="beans" type="button">Beans & cowpeas <sup>7</sup></button><button class="chip" aria-pressed="false" data-f="other" type="button">Peas, lentils & groundnut <sup>4</sup></button></div>
+<div class="chips" role="group" aria-label="Filter products"><button class="chip" aria-pressed="true" data-f="all" type="button">All varieties</button><button class="chip" aria-pressed="false" data-f="whole" type="button">Whole pulses <sup>6</sup></button><button class="chip" aria-pressed="false" data-f="dal" type="button">Dals <sup>7</sup></button><button class="chip" aria-pressed="false" data-f="beans" type="button">Beans & cowpeas <sup>7</sup></button><button class="chip" aria-pressed="false" data-f="other" type="button">Peas, lentils & groundnut <sup>4</sup></button></div>
 <ul class="grid" id="grid"><li class="card" data-cat="whole">
 <button class="card-btn" type="button" data-k="green-moong" aria-label="View details for Green Mung Beans">
 <span class="card-img"><img decoding="async" src="images/green-moong.jpg" alt="" loading="lazy" width="600" height="600"></span>
@@ -659,6 +660,27 @@ img.t-img { display: block; }
 <span class="card-name">White Urad Gota (Urad Gundu)</span>
 <span class="card-langs"><span lang="hi">उड़द गोटा</span> · <span lang="ta">குண்டு உளுந்து</span></span>
 <span class="card-pack">50 kg bag</span>
+</button></li><li class="card" data-cat="dal">
+<button class="card-btn" type="button" data-k="toor-dal" aria-label="View details for Split Pigeon Peas (Toor Dal)">
+<span class="card-img"><img decoding="async" src="images/toor-dal.jpg" alt="" loading="lazy" width="600" height="600"></span>
+<span class="card-meta"><span class="card-no">22</span><span class="card-cat">Dals</span></span>
+<span class="card-name">Split Pigeon Peas (Toor Dal)</span>
+<span class="card-langs"><span lang="hi">तूर दाल</span> · <span lang="ta">துவரம் பருப்பு</span></span>
+<span class="card-pack">30 / 50 kg bag</span>
+</button></li><li class="card" data-cat="dal">
+<button class="card-btn" type="button" data-k="moong-dal" aria-label="View details for Yellow Mung Dal (Split, Skinless)">
+<span class="card-img"><img decoding="async" src="images/moong-dal.jpg" alt="" loading="lazy" width="600" height="600"></span>
+<span class="card-meta"><span class="card-no">23</span><span class="card-cat">Dals</span></span>
+<span class="card-name">Yellow Mung Dal (Split, Skinless)</span>
+<span class="card-langs"><span lang="hi">धुली मूंग दाल</span> · <span lang="ta">பாசிப் பருப்பு</span></span>
+<span class="card-pack">30 / 50 kg bag</span>
+</button></li><li class="card" data-cat="dal">
+<button class="card-btn" type="button" data-k="fried-gram" aria-label="View details for Roasted Gram Dal (Fried Gram)">
+<span class="card-img"><span class="card-ph">Photo coming soon</span></span>
+<span class="card-meta"><span class="card-no">24</span><span class="card-cat">Dals</span></span>
+<span class="card-name">Roasted Gram Dal (Fried Gram)</span>
+<span class="card-langs"><span lang="hi">भुना चना</span> · <span lang="ta">பொட்டுக்கடலை</span></span>
+<span class="card-pack">30 kg bag</span>
 </button></li></ul>
 <div class="source reveal"><div><p class="eyebrow">Bespoke sourcing</p><p class="source-t">Need a variety not listed here?</p><p class="source-s">Through our network in Chennai’s grain market, we source pulses, grains and lentils to your specification, quantity and destination.</p></div><a class="btn btn-dark" href="https://wa.me/919042068665?text=Hi%20Vardhi%20Impex%2C%20I%20am%20looking%20for%20a%20variety%20not%20listed%20on%20your%20website%3A%20">Share your requirement</a></div>
 </div>
@@ -849,14 +871,14 @@ img.t-img { display: block; }
   // product quick view
   // ===== TODAY'S RATES (update daily) =====
   var RATES = {"date": "2026-12-13", "items": [["green-moong", [96, 99, 103, 105, 109, 115]], ["moong-split", [105, 108]], ["chickpeas", [85, 102, 107, 113, 126, 130]], ["desi-chana", [85, 90, 105, 107]], ["black-urad", [108]], ["urad-split", [113]], ["urad-white", [117]], ["urad-gundu", [120, 126]], ["toor-dal", [135, 149, 155]], ["moong-dal", [100]], ["fried-gram", [112, 114]], ["white-peas", [56]], ["green-peas", [49]], ["raw-groundnut", [161]], ["double-beans", [115]], ["white-pea-beans", [90]], ["mochai", [95]], ["red-masoor", [76]], ["black-masoor", [67]], ["red-kidney", [133]], ["white-kidney", [145]], ["black-eye", [85]], ["red-eye", [105]], ["kollu", [62]]]};
-  var EXTRA = {"urad-gundu": {"name": "White Urad Gota (Urad Gundu)", "pack": "Whole white urad · 50 kg bag", "cat": "Whole pulses", "no": "21", "hi": "उड़द गोटा", "ta": "குண்டு உளுந்து", "img": 1, "en": "Whole Skinless Black Matpe (Urad Gota)", "desc": "Bright, creamy-white whole urad with the skin removed. Bold, round grains that grind into a light, well-risen batter for soft idli and crisp dosa.", "best": "Idli & dosa batter, medu vadai, appalam"}, "toor-dal": {"name": "Split Pigeon Peas (Toor Dal)", "pack": "Split · 30 / 50 kg bag", "cat": "Dals", "no": "23", "hi": "तूर दाल", "ta": "துவரம் பருப்பு", "img": 1}, "moong-dal": {"name": "Yellow Mung Dal (Split, Skinless)", "pack": "Split, skinless · 30 / 50 kg bag", "cat": "Dals", "no": "24", "hi": "धुली मूंग दाल", "ta": "பாசிப் பருப்பு", "img": 1}, "fried-gram": {"name": "Roasted Gram Dal (Fried Gram)", "pack": "Roasted · 30 kg bag", "cat": "Dals", "no": "25", "hi": "भुना चना", "ta": "பொட்டுக்கடலை"}};
+  var EXTRA = {"urad-gundu": {"name": "White Urad Gota (Urad Gundu)", "pack": "Whole white urad · 50 kg bag", "cat": "Whole pulses", "no": "21", "hi": "उड़द गोटा", "ta": "குண்டு உளுந்து", "img": 1, "en": "Whole Skinless Black Matpe (Urad Gota)", "desc": "Bright, creamy-white whole urad with the skin removed. Bold, round grains that grind into a light, well-risen batter for soft idli and crisp dosa.", "best": "Idli & dosa batter, medu vadai, appalam"}, "toor-dal": {"name": "Split Pigeon Peas (Toor Dal)", "pack": "Split · 30 / 50 kg bag", "cat": "Dals", "no": "22", "hi": "तूर दाल", "ta": "துவரம் பருப்பு", "img": 1, "en": "Split Pigeon Peas (Arhar / Toor Dal)", "desc": "Golden, evenly split pigeon peas that cook to a soft, creamy consistency. The everyday dal of South Indian kitchens, essential for sambar and paruppu.", "best": "Sambar, paruppu, dal tadka, rasam"}, "moong-dal": {"name": "Yellow Mung Dal (Split, Skinless)", "pack": "Split, skinless · 30 / 50 kg bag", "cat": "Dals", "no": "23", "hi": "धुली मूंग दाल", "ta": "பாசிப் பருப்பு", "img": 1, "en": "Split Skinless Mung Beans (Yellow Moong Dal)", "desc": "Bright yellow, skinless split mung beans that cook quickly and digest easily. A versatile dal for payasam, pongal, kootu and light everyday meals.", "best": "Pongal, payasam, kootu, dal, snacks"}, "fried-gram": {"name": "Roasted Gram Dal (Fried Gram)", "pack": "Roasted · 30 kg bag", "cat": "Dals", "no": "24", "hi": "भुना चना", "ta": "பொட்டுக்கடலை", "en": "Roasted Split Chickpeas (Pottukadalai)", "desc": "Crisp, roasted split chickpeas, ready to use without cooking. A staple for coconut chutney, maavu urundai and savoury snack mixes.", "best": "Chutney, maavu urundai, snack mixes"}};
   Object.keys(EXTRA).forEach(function (k) { P[k] = EXTRA[k]; });
   var dlg = document.getElementById('dlg');
   function $(id) { return document.getElementById(id); }
   document.querySelectorAll('.card-btn').forEach(function (b) {
     b.addEventListener('click', function () {
       var k = b.dataset.k, d = P[k];
-      $('dlg-img').src = 'images/' + k + '.jpg'; $('dlg-img').alt = d.name;
+      $('dlg-img').src = (EXTRA[k] && !EXTRA[k].img) ? 'images/og.jpg' : 'images/' + k + '.jpg'; $('dlg-img').alt = d.name;
       $('dlg-cat').textContent = 'No. ' + d.no + ' · ' + d.cat;
       $('dlg-title').textContent = d.name;
       $('dlg-langs').textContent = d.hi + ' · ' + d.ta;
