@@ -920,7 +920,7 @@ img.t-img { display: block; }
       var kg = bagKg(x.k); if (x.r && kg) est += x.n * kg * x.r; else estOk = false;
     });
     var oe = $('o-est');
-    if (list.length && est > 0) { oe.hidden = false; oe.innerHTML = 'Estimated: ' + inr(est) + (estOk ? '' : ' + items to be quoted') + '<small>At today’s listed rates. Final amount confirmed on WhatsApp.</small>'; } else oe.hidden = true;
+    oe.hidden = true;
     if (city.value.trim()) msg += 'Delivery to: ' + city.value.trim() + '\n';
     if (nm.value.trim()) msg += 'Shop name: ' + nm.value.trim() + '\n';
     msg += list.some(function (x) { return !x.r; }) ? "Please share today's rate." : "Please confirm today's rate and send the bill.";
