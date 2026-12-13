@@ -386,9 +386,11 @@ footer { background: var(--green); color: rgba(244,239,227,.7); padding: 80px 0 
 }
 
 /* ---- v6: order list ---- */
-.motto { margin-top: 26px; padding: 20px 24px; border-left: 5px solid var(--gold); background: #fff; border-radius: 0 8px 8px 0; box-shadow: 0 6px 24px rgba(22,41,29,.08); }
-.motto p { margin: 0; color: var(--green); font: 700 21px/1.45 var(--sans); }
-.motto p + p { margin-top: 8px; font-size: 18px; }
+.motto { margin-top: 34px; }
+.motto-rule { display: block; width: 56px; height: 2px; background: var(--gold); margin-bottom: 18px; }
+.motto-en { margin: 0; font: 700 clamp(26px, 3vw, 34px)/1.2 var(--serif); color: var(--green); letter-spacing: -.01em; }
+.motto-ta, .motto-hi { margin: 10px 0 0; font: 500 15px/1.5 var(--sans); color: var(--gold-ink); letter-spacing: .01em; }
+.motto-hi { margin-top: 4px; }
 .how-title { font: 30px var(--display); color: var(--green); margin: 0 0 6px; }
 .facts { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 26px; }
 .facts div { border: 1px solid var(--rule); border-radius: 6px; padding: 14px; }
@@ -501,11 +503,12 @@ img.t-img { display: block; }
 <p>Vardhi Impex was established in 2011 on Varadha Muthiappan Street, Sowcarpet, the historic centre of Chennai’s grain and pulses trade. For over fifteen years we have supplied traders, retailers, hotels, caterers and food businesses with pulses that are inspected lot by lot, packed to exact weight and dispatched on time from our shop and three godowns in Sowcarpet.</p>
 <p>Most of our business comes from customers who have bought from us for years, and from the people they recommend us to. That trust is earned the same way every day: consistent quality, honest weight, fair market rates and clear communication on every order.</p>
 <div class="motto" role="note">
-<p lang="en"><b>15 years in Sowcarpet. One quality. One promise.</b></p>
-<p lang="ta"><b>சௌகார்பேட்டையில் 15 வருடம். ஒரே தரம். ஒரே வாக்கு.</b></p>
-<p lang="hi"><b>सौकारपेट में 15 साल। एक क्वालिटी। एक वादा।</b></p>
+<span class="motto-rule" aria-hidden="true"></span>
+<p class="motto-en" lang="en">15 years in Sowcarpet.<br>One quality. One promise.</p>
+<p class="motto-ta" lang="ta">சௌகார்பேட்டையில் 15 வருடம் · ஒரே தரம் · ஒரே வாக்கு</p>
+<p class="motto-hi" lang="hi">सौकारपेट में 15 साल · एक क्वालिटी · एक वादा</p>
 </div>
-<div class="heritage-marks"><span><b>2011</b>Established</span><span><b>15+</b>years of trade</span><span><b>3</b>godowns in Sowcarpet</span><span><b>1</b>uncompromising standard</span><span><b>GST</b>Registered · <em class="mono">33AESPC1541C1Z2</em></span></div>
+<div class="heritage-marks"><span><b>2011</b>Established</span><span><b>15+</b>years of trade</span><span><b>3</b>godowns in Sowcarpet</span><span><b>GST</b>Registered · <em class="mono">33AESPC1541C1Z2</em></span></div>
 </div>
 </div>
 </section>
