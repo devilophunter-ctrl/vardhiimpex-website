@@ -646,6 +646,30 @@ html, body { overflow-x: clip; }
   .t-chips { flex-wrap: wrap; min-width: 0; }
   .t-from { font-size: 13px; }
 }
+
+/* v14 · founders' signature */
+.sig { margin: 56px 0 52px; padding: 34px 0 30px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); gap: 0; }
+.sig-label { margin: 0 0 22px; }
+.sig-names { display: grid; grid-template-columns: repeat(3, max-content); gap: 26px 64px; align-items: end; flex-wrap: initial; }
+.sig-item { position: relative; display: flex; flex-direction: column; align-items: flex-start; }
+.sig-name { --p: 120%; font: 400 clamp(50px, 5.2vw, 66px)/1.15 'Mrs Saint Delafield', 'Brush Script MT', cursive; color: var(--gold-ink); padding: 0 14px 0 2px; clip-path: none !important; transition: none !important;
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(var(--p) - 7%), transparent calc(var(--p) + 1%)); mask-image: linear-gradient(90deg, #000 calc(var(--p) - 7%), transparent calc(var(--p) + 1%)); }
+.v12 .sig-name { --p: -10%; }
+.sig-cap { margin-top: 6px; padding-top: 8px; border-top: 1px solid rgba(122,92,26,.35); min-width: 64px; font: 500 10.5px var(--sans); letter-spacing: .26em; text-transform: uppercase; color: var(--muted); opacity: 0; transform: translateY(6px); transition: opacity .9s var(--lux), transform .9s var(--lux); }
+.sig-item.done .sig-cap { opacity: 1; transform: none; }
+.sig-role { display: block; margin: 26px 0 0 2px; font-size: 11px; letter-spacing: .24em; transition: opacity 1s var(--lux), transform 1s var(--lux) !important; }
+.sig .sig-role { opacity: 0; transform: translateY(6px); }
+.sig.on:not(.done) .sig-role { opacity: 0; transform: translateY(6px); }
+.sig.done .sig-role { opacity: 1; transform: none; }
+.sig-pen { position: absolute; left: 0; top: 0; width: 30px; height: 30px; margin: -26px 0 0 -4px; pointer-events: none; opacity: 0; transition: opacity .35s; z-index: 2; filter: drop-shadow(0 3px 4px rgba(0,0,0,.18)); }
+.sig-pen.on { opacity: 1; }
+@media (max-width: 760px) {
+  .sig { margin: 44px 0 40px; padding: 28px 0 24px; }
+  .sig-names { grid-template-columns: 1fr; gap: 22px; }
+  .sig-name { font-size: 50px; }
+  .sig-role { font-size: 9.5px; letter-spacing: .2em; line-height: 1.8; }
+}
+@media (prefers-reduced-motion: reduce) { .v12 .sig-name { --p: 120%; } .sig-cap, .sig .sig-role { opacity: 1; transform: none; } }
 </style>
 </head>
 <body>
@@ -702,19 +726,7 @@ html, body { overflow-x: clip; }
 
 
 
-<section class="newarr" aria-labelledby="na-title">
-<div class="wrap">
-<div class="na-head reveal"><p class="eyebrow">New to the collection · Millets</p><h2 id="na-title">Introducing Jowar &amp; Bajra</h2><p>Two heritage millets, carefully cleaned, graded and packed in 50&nbsp;kg bags. Now available at today’s rate.</p></div>
-<div class="na-grid">
-<article class="na-card reveal"><div class="na-img"><img decoding="async" loading="lazy" src="images/jowar.jpg" alt="Jowar (white sorghum) grains" width="600" height="600"><span class="na-tag">New</span></div>
-<div class="na-body"><p class="na-langs"><span lang="hi">ज्वार</span> · <span lang="ta">வெள்ளைச் சோளம்</span></p><h3>Jowar <span>White Sorghum</span></h3><p class="na-desc">Bold, creamy-white grain, naturally gluten-free. Ideal for rotis and fine flour.</p>
-<div class="na-foot"><p class="na-rate">₹47<small>/kg</small></p><p class="na-pack">50 kg bag</p></div><button type="button" class="btn btn-gold na-add" data-k="jowar" data-r="47">Add to order list</button></div></article>
-<article class="na-card reveal"><div class="na-img"><img decoding="async" loading="lazy" src="images/bajra.jpg" alt="Bajra (pearl millet) grains" width="600" height="600"><span class="na-tag">New</span></div>
-<div class="na-body"><p class="na-langs"><span lang="hi">बाजरा</span> · <span lang="ta">கம்பு</span></p><h3>Bajra <span>Pearl Millet</span></h3><p class="na-desc">Full, uniform, well-cleaned grain. Ideal for kambu koozh, rotis and millet flour.</p>
-<div class="na-foot"><p class="na-rate">₹67<small>/kg</small></p><p class="na-pack">50 kg bag</p></div><button type="button" class="btn btn-gold na-add" data-k="bajra" data-r="67">Add to order list</button></div></article>
-</div>
-</div>
-</section>
+
 <section id="today" class="today">
 <div class="wrap">
 <div class="sec-head reveal"><div><p class="eyebrow">Updated every morning</p><h2>Today’s rates <span class="t-date"><i class="live"></i><span id="t-date"></span></span></h2></div><p>Rates per kg, ex-godown Sowcarpet, Chennai. Where more than one rate is shown, each reflects a different size or grade. Select a rate to add it to your order list.</p></div>
@@ -775,7 +787,7 @@ html, body { overflow-x: clip; }
 <h2 id="heritage-title">Established 2011. Fifteen years in the heart of Chennai’s grain trade</h2>
 <p>Vardhi Impex was established in 2011 on Varadha Muthiappan Street, Sowcarpet, the historic centre of Chennai’s grain and pulses trade. For over fifteen years we have supplied traders, retailers, hotels, caterers and food businesses with pulses that are inspected lot by lot, packed to exact weight and dispatched on time from Sowcarpet.</p>
 <p>Much of our business comes from customers who have trusted us for years, and from those they recommend. That trust is earned the same way every day: consistent quality, honest weight, fair market rates and clear communication on every order.</p>
-<div class="sig" aria-label="Founders: Mukesh, Chandrakant and Jayesh"><div class="sig-names"><span class="sig-name">Mukesh</span><span class="sig-name">Chandrakant</span><span class="sig-name">Jayesh</span></div><span class="sig-role">Founders · Vardhi Impex · Sowcarpet, Chennai</span></div>
+<div class="sig" aria-label="Founders: Mukesh, Chandrakant and Jayesh"><p class="eyebrow sig-label">With warm regards, our founders</p><div class="sig-names"><div class="sig-item"><span class="sig-name">Mukesh</span><span class="sig-cap">Founder</span></div><div class="sig-item"><span class="sig-name">Chandrakant</span><span class="sig-cap">Founder</span></div><div class="sig-item"><span class="sig-name">Jayesh</span><span class="sig-cap">Founder</span></div></div><span class="sig-role">Vardhi Impex · Sowcarpet, Chennai · Since 2011</span></div>
 <div class="motto" role="note">
 <span class="motto-rule" aria-hidden="true"></span>
 <p class="motto-en" lang="en">15 years in Sowcarpet.<br>One quality. One promise.</p>
@@ -972,14 +984,14 @@ html, body { overflow-x: clip; }
 <span class="card-pack">30 kg bag</span>
 </button></li><li class="card" data-cat="millets">
 <button class="card-btn" type="button" data-k="jowar" aria-label="View details for Jowar (White Sorghum)">
-<span class="card-img"><img decoding="async" src="images/jowar.jpg" alt="" loading="lazy" width="600" height="600"><span class="card-new">New</span></span>
+<span class="card-img"><img decoding="async" src="images/jowar.jpg" alt="" loading="lazy" width="600" height="600"></span>
 <span class="card-meta"><span class="card-no">25</span><span class="card-cat">Millets</span></span>
 <span class="card-name">Jowar (White Sorghum)</span>
 <span class="card-langs"><span lang="hi">ज्वार</span> · <span lang="ta">வெள்ளைச் சோளம்</span></span>
 <span class="card-pack">50 kg bag</span>
 </button></li><li class="card" data-cat="millets">
 <button class="card-btn" type="button" data-k="bajra" aria-label="View details for Bajra (Pearl Millet)">
-<span class="card-img"><img decoding="async" src="images/bajra.jpg" alt="" loading="lazy" width="600" height="600"><span class="card-new">New</span></span>
+<span class="card-img"><img decoding="async" src="images/bajra.jpg" alt="" loading="lazy" width="600" height="600"></span>
 <span class="card-meta"><span class="card-no">26</span><span class="card-cat">Millets</span></span>
 <span class="card-name">Bajra (Pearl Millet)</span>
 <span class="card-langs"><span lang="hi">बाजरा</span> · <span lang="ta">கம்பு</span></span>
@@ -1023,13 +1035,7 @@ html, body { overflow-x: clip; }
 </ol>
 </div>
 </div>
-<div class="stage" id="stage">
-<canvas id="pour" aria-hidden="true"></canvas>
-<p class="stage-hint"><span class="dot"></span><span class="hint-fine">Move your cursor to pour</span><span class="hint-touch">Touch and drag to pour</span><span class="hint-extra"> · each colour is a grain from our collection</span></p>
-<ul class="legend" aria-label="Grains in the pour">
-<li><i style="background:#7E9A2E"></i>Moong</li><li><i style="background:#E07A3A"></i>Masoor</li><li><i style="background:#A8653A"></i>Desi chana</li><li><i style="background:#2B2A28"></i>Urad</li><li><i style="background:#8E1F2A"></i>Rajma</li><li><i style="background:#E9DDBF"></i>White peas</li><li><i style="background:#C98A6B"></i>Groundnut</li><li><i style="background:#E4D6B0"></i>Jowar</li><li><i style="background:#8F8E78"></i>Bajra</li>
-</ul>
-</div>
+
 </section>
 
 <section id="contact" class="contact">
@@ -1092,7 +1098,7 @@ html, body { overflow-x: clip; }
   // product quick view
   // ===== TODAY'S RATES (update daily) =====
   var RATES = {"date": "2026-12-27", "items": [["green-moong", [96, 99, 103, 105, 109, 115]], ["moong-split", [105, 108]], ["chickpeas", [85, 102, 107, 113, 126, 130]], ["desi-chana", [85, 90, 105, 107]], ["black-urad", [108]], ["urad-split", [113]], ["urad-white", [117]], ["urad-gundu", [120, 126]], ["toor-dal", [135, 149, 155]], ["moong-dal", [100]], ["fried-gram", [112, 114]], ["white-peas", [56]], ["green-peas", [49]], ["raw-groundnut", [161]], ["double-beans", [115]], ["white-pea-beans", [90]], ["mochai", [95]], ["red-masoor", [76]], ["black-masoor", [67]], ["red-kidney", [133]], ["white-kidney", [145]], ["black-eye", [85]], ["red-eye", [105]], ["kollu", [62]], ["jowar", [47]], ["bajra", [67]]]};
-  var EXTRA = {"urad-gundu": {"name": "White Urad Gota (Urad Gundu)", "pack": "Whole white urad · 50 kg bag", "cat": "Whole pulses", "no": "21", "hi": "उड़द गोटा", "ta": "குண்டு உளுந்து", "img": 1, "en": "Whole Skinless Black Matpe (Urad Gota)", "desc": "Bright, creamy-white whole urad with the skin removed. Bold, round grains that grind into a light, well-risen batter for soft idli and crisp dosa.", "best": "Idli & dosa batter, medu vadai, appalam"}, "toor-dal": {"name": "Split Pigeon Peas (Toor Dal)", "pack": "Split · 30 / 50 kg bag", "cat": "Dals", "no": "22", "hi": "तूर दाल", "ta": "துவரம் பருப்பு", "img": 1, "en": "Split Pigeon Peas (Arhar / Toor Dal)", "desc": "Golden, evenly split pigeon peas that cook to a soft, creamy consistency. The everyday dal of South Indian kitchens, essential for sambar and paruppu.", "best": "Sambar, paruppu, dal tadka, rasam"}, "moong-dal": {"name": "Yellow Mung Dal (Split, Skinless)", "pack": "Split, skinless · 30 / 50 kg bag", "cat": "Dals", "no": "23", "hi": "धुली मूंग दाल", "ta": "பாசிப் பருப்பு", "img": 1, "en": "Split Skinless Mung Beans (Yellow Moong Dal)", "desc": "Bright yellow, skinless split mung beans that cook quickly and digest easily. A versatile dal for payasam, pongal, kootu and light everyday meals.", "best": "Pongal, payasam, kootu, dal, snacks"}, "fried-gram": {"name": "Roasted Gram Dal (Fried Gram)", "pack": "Roasted · 30 kg bag", "cat": "Dals", "no": "24", "hi": "भुना चना", "ta": "பொட்டுக்கடலை", "en": "Roasted Split Chickpeas (Pottukadalai)", "desc": "Crisp, roasted split chickpeas, ready to use without cooking. A staple for coconut chutney, maavu urundai and savoury snack mixes.", "best": "Chutney, maavu urundai, snack mixes", "img": true}, "jowar": {"name": "Jowar (White Sorghum)", "pack": "Whole · 50 kg bag", "cat": "Millets", "no": "25", "hi": "ज्वार", "ta": "வெள்ளைச் சோளம்", "en": "White Sorghum", "img": true, "new": true, "desc": "Bold, creamy-white jowar grains, cleaned and graded for a uniform lot. A naturally gluten-free millet that grinds into soft rotis and wholesome flour.", "best": "Jowar roti, flour, upma, porridge"}, "bajra": {"name": "Bajra (Pearl Millet)", "pack": "Whole · 50 kg bag", "cat": "Millets", "no": "26", "hi": "बाजरा", "ta": "கம்பு", "en": "Pearl Millet", "img": true, "new": true, "desc": "Clean, uniform grey-green pearl millet with a full, round grain. Rich and filling, it is a staple for kambu koozh, rotis and millet flour.", "best": "Kambu koozh, bajra roti, flour, dosa"}};
+  var EXTRA = {"urad-gundu": {"name": "White Urad Gota (Urad Gundu)", "pack": "Whole white urad · 50 kg bag", "cat": "Whole pulses", "no": "21", "hi": "उड़द गोटा", "ta": "குண்டு உளுந்து", "img": 1, "en": "Whole Skinless Black Matpe (Urad Gota)", "desc": "Bright, creamy-white whole urad with the skin removed. Bold, round grains that grind into a light, well-risen batter for soft idli and crisp dosa.", "best": "Idli & dosa batter, medu vadai, appalam"}, "toor-dal": {"name": "Split Pigeon Peas (Toor Dal)", "pack": "Split · 30 / 50 kg bag", "cat": "Dals", "no": "22", "hi": "तूर दाल", "ta": "துவரம் பருப்பு", "img": 1, "en": "Split Pigeon Peas (Arhar / Toor Dal)", "desc": "Golden, evenly split pigeon peas that cook to a soft, creamy consistency. The everyday dal of South Indian kitchens, essential for sambar and paruppu.", "best": "Sambar, paruppu, dal tadka, rasam"}, "moong-dal": {"name": "Yellow Mung Dal (Split, Skinless)", "pack": "Split, skinless · 30 / 50 kg bag", "cat": "Dals", "no": "23", "hi": "धुली मूंग दाल", "ta": "பாசிப் பருப்பு", "img": 1, "en": "Split Skinless Mung Beans (Yellow Moong Dal)", "desc": "Bright yellow, skinless split mung beans that cook quickly and digest easily. A versatile dal for payasam, pongal, kootu and light everyday meals.", "best": "Pongal, payasam, kootu, dal, snacks"}, "fried-gram": {"name": "Roasted Gram Dal (Fried Gram)", "pack": "Roasted · 30 kg bag", "cat": "Dals", "no": "24", "hi": "भुना चना", "ta": "பொட்டுக்கடலை", "en": "Roasted Split Chickpeas (Pottukadalai)", "desc": "Crisp, roasted split chickpeas, ready to use without cooking. A staple for coconut chutney, maavu urundai and savoury snack mixes.", "best": "Chutney, maavu urundai, snack mixes", "img": true}, "jowar": {"name": "Jowar (White Sorghum)", "pack": "Whole · 50 kg bag", "cat": "Millets", "no": "25", "hi": "ज्वार", "ta": "வெள்ளைச் சோளம்", "en": "White Sorghum", "img": true, "desc": "Bold, creamy-white jowar grains, cleaned and graded for a uniform lot. A naturally gluten-free millet that grinds into soft rotis and wholesome flour.", "best": "Jowar roti, flour, upma, porridge"}, "bajra": {"name": "Bajra (Pearl Millet)", "pack": "Whole · 50 kg bag", "cat": "Millets", "no": "26", "hi": "बाजरा", "ta": "கம்பு", "en": "Pearl Millet", "img": true, "desc": "Clean, uniform grey-green pearl millet with a full, round grain. Rich and filling, it is a staple for kambu koozh, rotis and millet flour.", "best": "Kambu koozh, bajra roti, flour, dosa"}};
   Object.keys(EXTRA).forEach(function (k) { P[k] = EXTRA[k]; });
   var dlg = document.getElementById('dlg');
   function $(id) { return document.getElementById(id); }
@@ -1249,7 +1255,8 @@ html, body { overflow-x: clip; }
 
   // grain-pour simulation
   (function () {
-    var stage = $('stage'), cv = $('pour'); if (!cv || !cv.getContext) return;
+    var stage = $('stage'), cv = $('pour');
+    if (!cv || !cv.getContext) { var st = document.querySelector('.stats'); if (st && 'IntersectionObserver' in window) { var sio = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { sio.disconnect(); countUp(); } }, { threshold: .4 }); sio.observe(st); } else countUp(); return; }
     var ctx = cv.getContext('2d');
     var pile = document.createElement('canvas'), pctx = pile.getContext('2d');
     var GR = [['#7E9A2E',5,4],['#6F8A25',5,4],['#E07A3A',4,3.6],['#A8653A',5,4.6],['#2B2A28',4.6,3.6],['#8E1F2A',7,4],['#E9DDBF',5,5],['#C98A6B',6.5,4.2],['#E4D6B0',3.6,3.4],['#8F8E78',2.8,2.6],['#9C8F79',2.8,2.6]];
@@ -1515,6 +1522,38 @@ html, body { overflow-x: clip; }
       setTimeout(function () { th.classList.add('on'); clearTimeout(tt); tt = setTimeout(hide, 14000); }, 600);
     });
   }
+})();
+</script>
+
+<script>
+/* v14 · founders sign one after another */
+(function () {
+  var sig = document.querySelector('.sig'); if (!sig) return;
+  var items = [].slice.call(sig.querySelectorAll('.sig-item'));
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function finish() { items.forEach(function (it) { it.querySelector('.sig-name').style.setProperty('--p', '120%'); it.classList.add('done'); }); sig.classList.add('done'); }
+  if (reduce) { finish(); return; }
+  var PEN = '<svg viewBox="0 0 32 32" aria-hidden="true"><g transform="rotate(-38 16 16)"><path d="M14 2h4l1 15-3 11-3-11z" fill="#CDAE62"/><path d="M14 2h4l.4 6h-4.8z" fill="#16291D"/><path d="M16 17v9" stroke="#16291D" stroke-width=".8"/><circle cx="16" cy="17" r="1.1" fill="#16291D"/></g></svg>';
+  function write(it, done) {
+    var nm = it.querySelector('.sig-name'), pen = document.createElement('span'); pen.className = 'sig-pen'; pen.innerHTML = PEN; it.appendChild(pen);
+    var w = nm.offsetWidth, hgt = nm.offsetHeight, chars = nm.textContent.length, dur = 900 + chars * 150, t0 = null;
+    pen.classList.add('on');
+    function step(t) {
+      if (t0 === null) t0 = t;
+      var k = Math.min(1, (t - t0) / dur), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      var p = -8 + e * 118; nm.style.setProperty('--p', p + '%');
+      var x = Math.max(0, Math.min(1, p / 100)) * w, y = hgt * .58 + Math.sin(e * chars * 2.4) * hgt * .16 - Math.sin(e * Math.PI) * hgt * .06;
+      pen.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
+      if (k < 1) requestAnimationFrame(step);
+      else { pen.classList.remove('on'); setTimeout(function () { pen.remove(); }, 400); it.classList.add('done'); setTimeout(done, 260); }
+    }
+    requestAnimationFrame(step);
+  }
+  function run() { var i = 0; (function next() { if (i >= items.length) { sig.classList.add('done'); return; } write(items[i++], next); })(); }
+  var go = function () { (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { setTimeout(run, 200); }); };
+  if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); go(); } }, { threshold: .45 }); io.observe(sig); }
+  else finish();
+  setTimeout(function () { if (!sig.classList.contains('done') && sig.getBoundingClientRect().top < innerHeight) {} }, 0);
 })();
 </script>
 </body>
