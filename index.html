@@ -637,6 +637,15 @@ dialog::backdrop { animation: lxfade .6s ease; }
 .thanks button { position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(244,239,227,.25); background: none; color: var(--ivory); font-size: 18px; cursor: pointer; }
 .thanks .rule { display: block; width: 60px; height: 1px; background: var(--gold); margin: 14px 0 0; }
 @media (prefers-reduced-motion: reduce) { .ink15 .ink { stroke-dashoffset: 0; fill-opacity: 1; transition: none; } .sig-name { clip-path: none; } .sig-role { opacity: 1; transform: none; } }
+
+/* v13.1 · small-screen fit */
+html, body { overflow-x: clip; }
+@media (max-width: 350px) {
+  .intro-sub { letter-spacing: .16em; font-size: 9.5px; padding: 0 14px; }
+  .t-row { grid-template-columns: 50px minmax(0,1fr) auto; gap: 8px 10px; }
+  .t-chips { flex-wrap: wrap; min-width: 0; }
+  .t-from { font-size: 13px; }
+}
 </style>
 </head>
 <body>
@@ -1247,7 +1256,7 @@ dialog::backdrop { animation: lxfade .6s ease; }
     var W = 0, H = 0, dpr = 1, COL = 4, heights, grains = [], pourX = 0.5, target = 0.5, auto = true, lastMove = 0, running = false, fading = 0, t = 0;
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     function size() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 700 ? 1.5 : 2);
       W = stage.clientWidth; H = stage.clientHeight;
       [cv, pile].forEach(function (c) { c.width = W * dpr; c.height = H * dpr; });
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); pctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -1293,13 +1302,15 @@ dialog::backdrop { animation: lxfade .6s ease; }
       for (var q2 = 0; q2 < heights.length; q2++) heights[q2] = Math.max(0, heights[q2] - d);
       sinkAcc += d;
     }
-    function frame() {
+    var lastT = 0, ema = 16.7;
+    function frame(now) {
       if (!running) return;
+      if (now && lastT) ema = ema * .9 + Math.min(80, now - lastT) * .1; lastT = now || 0;
       sink();
       t += 1;
       if (auto && performance.now() - lastMove > 2500) target = .5 + .38 * Math.sin(t / 140);
       pourX += (target - pourX) * .06;
-      if (!fading) for (var k = 0; k < 7; k++) {
+      if (!fading) for (var k = 0, kn = ema > 24 ? 3 : ema > 19 ? 5 : 7; k < kn; k++) {
         var g = GR[(Math.random() * GR.length) | 0];
         grains.push({ x: pourX * W + (Math.random() - .5) * 18, y: -10 - Math.random() * 30, vx: (Math.random() - .5) * .8, vy: Math.random() * 2, g: g, rot: Math.random() * 6.28, vr: (Math.random() - .5) * .3 });
       }
@@ -1348,7 +1359,7 @@ dialog::backdrop { animation: lxfade .6s ease; }
     }
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (es) {
-        es.forEach(function (e) { var was = running; running = e.isIntersecting; if (running && !was) requestAnimationFrame(frame); if (running) countUp(); });
+        es.forEach(function (e) { var was = running; running = e.isIntersecting; if (running && !was) { lastT = 0; requestAnimationFrame(frame); } if (running) countUp(); });
       }, { threshold: .05 }).observe(stage);
     } else { running = true; requestAnimationFrame(frame); countUp(); }
   })();
