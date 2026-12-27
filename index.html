@@ -1476,6 +1476,7 @@ html, body { overflow-x: clip; }
     var go = function () { if (svg.classList.contains('drawn')) return; fit(); svg.classList.add('drawn'); if (!reduce) { setTimeout(shine, 3900); setInterval(shine, 9000); } };
     if (reduce || !('IntersectionObserver' in window)) go();
     else { var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); setTimeout(go, 150); } }, { threshold: .12 }); io.observe(svg); }
+    var chk = function () { var r = svg.getBoundingClientRect(); if (r.top < innerHeight * .85 && r.bottom > 0) { window.removeEventListener('scroll', chk); setTimeout(go, 150); } }; window.addEventListener('scroll', chk, { passive: true });
   }
   // signature writes itself
   var sig = document.querySelector('.sig');
@@ -1550,7 +1551,9 @@ html, body { overflow-x: clip; }
     requestAnimationFrame(step);
   }
   function run() { var i = 0; (function next() { if (i >= items.length) { sig.classList.add('done'); return; } write(items[i++], next); })(); }
-  var go = function () { (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { setTimeout(run, 200); }); };
+  var started = false;
+  var go = function () { if (started) return; started = true; (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { setTimeout(run, 200); }); };
+  var chk2 = function () { var r = sig.getBoundingClientRect(); if (r.top < innerHeight * .8 && r.bottom > 0) { window.removeEventListener('scroll', chk2); go(); } }; window.addEventListener('scroll', chk2, { passive: true });
   if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); go(); } }, { threshold: .3 }); io.observe(sig); }
   else finish();
   setTimeout(function () { if (!sig.classList.contains('done') && sig.getBoundingClientRect().top < innerHeight) {} }, 0);
