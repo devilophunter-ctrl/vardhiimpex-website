@@ -13,6 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400&family=Noto+Sans+Tamil:wght@400&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("v12");setTimeout(function(){document.documentElement.classList.add("v12-go")},2600);</script>
 <style>
 :root {
   /* One visual world: Vardhi forest green, aged gold, grain-sack paper. The bold moment is the hero's moving wall of grain; everything after it stays quiet and editorial. */
@@ -519,6 +520,70 @@ img.t-img { display: block; }
 .t-img { border-radius: 10px; }
 @media (max-width: 860px) { .na-grid { grid-template-columns: 1fr; } .newarr { padding: 64px 0; } }
 @media (max-width: 520px) { .na-card { grid-template-columns: 1fr; } .na-img { aspect-ratio: 16/10; } .na-body { padding: 22px; } .na-body h3 { font-size: 32px; } }
+
+/* ===== v12 · luxury motion layer ===== */
+:root { --lux: cubic-bezier(.16,1,.3,1); }
+/* hero entrance: masked line reveal */
+.v12 .hero-copy > * { animation: none; }
+.v12 .hero h1 .line { overflow: hidden; padding-bottom: .06em; margin-bottom: -.06em; }
+.v12 .hero h1 .line > i { display: block; font-style: inherit; transform: translateY(105%); transition: transform 1.5s var(--lux); }
+.v12 .hero-copy .eyebrow, .v12 .hero-copy .lead, .v12 .hero-copy .actions, .v12 .hero-copy .hero-stats { opacity: 0; transform: translateY(18px); transition: opacity 1.2s var(--lux), transform 1.4s var(--lux); }
+.v12 .wall { opacity: 0; transition: opacity 2.2s ease .35s; }
+.v12 .seal { opacity: 0; transform: scale(.92) rotate(-8deg); transition: opacity 1.4s var(--lux) .9s, transform 1.8s var(--lux) .9s; }
+.v12-go .hero h1 .line > i { transform: none; }
+.v12-go .hero h1 .line:nth-child(2) > i { transition-delay: .12s; }
+.v12-go .hero h1 .line:nth-child(3) > i { transition-delay: .24s; }
+.v12-go .hero-copy .eyebrow { opacity: 1; transform: none; }
+.v12-go .hero-copy .lead { opacity: 1; transform: none; transition-delay: .45s; }
+.v12-go .hero-copy .actions { opacity: 1; transform: none; transition-delay: .6s; }
+.v12-go .hero-copy .hero-stats { opacity: 1; transform: none; transition-delay: .75s; }
+.v12-go .wall { opacity: 1; }
+.v12-go .seal { opacity: 1; transform: none; }
+.wall-col { will-change: transform; }
+.wall-track { will-change: transform; }
+.wall img { transition: filter 1.2s ease; filter: saturate(.92) brightness(.96); }
+.wall img:hover { filter: saturate(1.05) brightness(1.04); }
+/* soft gold light that follows the cursor in the hero */
+.hero-glow { position: absolute; inset: 0; pointer-events: none; z-index: 1; opacity: 0; transition: opacity 1.2s ease; background: radial-gradient(520px circle at var(--gx, 30%) var(--gy, 40%), rgba(205,174,98,.10), transparent 60%); }
+.hero:hover .hero-glow { opacity: 1; }
+/* refined reveal */
+.reveal { transition: transform 1.3s var(--lux), opacity 1.1s var(--lux); }
+.reveal.pre { transform: translateY(34px); opacity: .001; }
+.card.lx-pre, .na-card.lx-pre { opacity: 0; transform: translateY(30px); }
+.card.lx-in, .na-card.lx-in { opacity: 1; transform: none; transition: opacity 1s var(--lux), transform 1.2s var(--lux); }
+/* gold sheen on primary buttons */
+.btn-gold { position: relative; overflow: hidden; isolation: isolate; }
+.btn-gold::after { content: ""; position: absolute; inset: -2px; z-index: -1; background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.45) 48%, transparent 66%); transform: translateX(-120%); transition: transform 1.1s var(--lux); }
+.btn-gold:hover::after { transform: translateX(120%); }
+.btn { transition: transform .5s var(--lux), background .4s, color .4s, border-color .4s, box-shadow .5s var(--lux); }
+.btn:active { transform: scale(.97); }
+/* product cards: slower, silkier hover */
+.card-img img { transition: transform 1.4s var(--lux); }
+.card-btn:hover .card-img img { transform: scale(1.05); }
+/* order list button: bump when a product is added */
+.float-list.bump { animation: lxbump .7s var(--lux); }
+@keyframes lxbump { 0% { transform: scale(1); } 30% { transform: scale(1.08); } 100% { transform: scale(1); } }
+.lx-fly { position: fixed; z-index: 90; width: 46px; height: 46px; border-radius: 50%; overflow: hidden; pointer-events: none; box-shadow: 0 0 0 2px var(--gold), 0 10px 24px rgba(0,0,0,.3); }
+.lx-fly img { width: 100%; height: 100%; object-fit: cover; }
+/* dialog: softer entrance */
+dialog[open] { animation: lxpop .7s var(--lux); }
+dialog::backdrop { animation: lxfade .6s ease; }
+@keyframes lxpop { from { opacity: 0; transform: translateY(24px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes lxfade { from { opacity: 0; } }
+/* header: smoother shrink */
+.site-head { transition: background .7s var(--lux), box-shadow .7s, padding .7s var(--lux); }
+.brand img { transition: transform .7s var(--lux); transform-origin: left center; }
+.site-head.solid .brand img { transform: scale(.92); }
+/* rate chips and rows */
+.t-row { transition: background .5s var(--lux), transform .6s var(--lux); }
+.chip { transition: background .45s var(--lux), color .45s, border-color .45s, transform .45s var(--lux); }
+.chip:active { transform: scale(.96); }
+.ticker-track { will-change: transform; }
+@media (prefers-reduced-motion: reduce) {
+  .v12 .hero h1 .line > i, .v12 .hero-copy .eyebrow, .v12 .hero-copy .lead, .v12 .hero-copy .actions, .v12 .hero-copy .hero-stats, .v12 .wall, .v12 .seal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .card.lx-pre, .na-card.lx-pre { opacity: 1; transform: none; }
+  .hero-glow { display: none; }
+}
 </style>
 </head>
 <body>
@@ -536,8 +601,8 @@ img.t-img { display: block; }
 <div class="hero-copy">
 <p class="eyebrow">Established 2011 · Sowcarpet, Chennai</p>
 <h1><span class="line">Pulses,</span><span class="line">Grains <em>&amp;</em></span><span class="line">Lentils</span></h1>
-<p class="lead">Wholesale supplier of Indian pulses, millets, grains and lentils since 2011. Every lot is graded for size, colour and cleanliness, packed in exact-weight 30&nbsp;kg and 50&nbsp;kg bags, and dispatched to traders, retailers, hotels and caterers across India, with export from Chennai port.</p>
-<div class="actions"><a class="btn btn-gold" href="#today">See today’s rates &amp; order</a><a class="btn btn-ghost" href="https://wa.me/919042068665?text=Hi%20Vardhi%20Impex%2C%20I%20want%20to%20place%20an%20order.">Order on WhatsApp</a></div>
+<p class="lead">Wholesale merchants of Indian pulses, millets, grains and lentils since 2011. Each lot is graded for size, colour and cleanliness, packed to exact weight in 30&nbsp;kg and 50&nbsp;kg bags, and dispatched to traders, retailers, hotels and caterers across India, with export from the Port of Chennai.</p>
+<div class="actions"><a class="btn btn-gold" href="#today">View today’s rates</a><a class="btn btn-ghost" href="https://wa.me/919042068665?text=Hi%20Vardhi%20Impex%2C%20I%20want%20to%20place%20an%20order.">Order on WhatsApp</a></div>
 <div class="hero-stats"><div><b>Est. 2011</b><span>Sowcarpet, Chennai</span></div><div><b>30 &amp; 50 kg</b><span>Bag formats</span></div><div><b>15+ years</b><span>In the grain trade</span></div></div>
 </div>
 <div class="wall" aria-hidden="true"><div class="wall-col"><div class="wall-track"><img decoding="async" src="images/green-moong.jpg" alt="" width="600" height="600"><img decoding="async" src="images/desi-chana.jpg" alt="" width="600" height="600"><img decoding="async" src="images/urad-white.jpg" alt="" width="600" height="600"><img decoding="async" src="images/raw-groundnut.jpg" alt="" width="600" height="600"><img decoding="async" src="images/mochai.jpg" alt="" width="600" height="600"><img decoding="async" src="images/red-kidney.jpg" alt="" width="600" height="600"><img decoding="async" src="images/black-eye.jpg" alt="" width="600" height="600"><img decoding="async" src="images/green-moong.jpg" alt="" width="600" height="600"><img decoding="async" src="images/desi-chana.jpg" alt="" width="600" height="600"><img decoding="async" src="images/urad-white.jpg" alt="" width="600" height="600"><img decoding="async" src="images/raw-groundnut.jpg" alt="" width="600" height="600"><img decoding="async" src="images/mochai.jpg" alt="" width="600" height="600"><img decoding="async" src="images/red-kidney.jpg" alt="" width="600" height="600"><img decoding="async" src="images/black-eye.jpg" alt="" width="600" height="600"></div></div><div class="wall-col"><div class="wall-track"><img decoding="async" src="images/moong-split.jpg" alt="" width="600" height="600"><img decoding="async" src="images/black-urad.jpg" alt="" width="600" height="600"><img decoding="async" src="images/white-peas.jpg" alt="" width="600" height="600"><img decoding="async" src="images/double-beans.jpg" alt="" width="600" height="600"><img decoding="async" src="images/red-masoor.jpg" alt="" width="600" height="600"><img decoding="async" src="images/white-kidney.jpg" alt="" width="600" height="600"><img decoding="async" src="images/red-eye.jpg" alt="" width="600" height="600"><img decoding="async" src="images/moong-split.jpg" alt="" width="600" height="600"><img decoding="async" src="images/black-urad.jpg" alt="" width="600" height="600"><img decoding="async" src="images/white-peas.jpg" alt="" width="600" height="600"><img decoding="async" src="images/double-beans.jpg" alt="" width="600" height="600"><img decoding="async" src="images/red-masoor.jpg" alt="" width="600" height="600"><img decoding="async" src="images/white-kidney.jpg" alt="" width="600" height="600"><img decoding="async" src="images/red-eye.jpg" alt="" width="600" height="600"></div></div><div class="wall-col"><div class="wall-track"><img decoding="async" src="images/chickpeas.jpg" alt="" width="600" height="600"><img decoding="async" src="images/urad-split.jpg" alt="" width="600" height="600"><img decoding="async" src="images/green-peas.jpg" alt="" width="600" height="600"><img decoding="async" src="images/white-pea-beans.jpg" alt="" width="600" height="600"><img decoding="async" src="images/black-masoor.jpg" alt="" width="600" height="600"><img decoding="async" src="images/kollu.jpg" alt="" width="600" height="600"><img decoding="async" src="images/chickpeas.jpg" alt="" width="600" height="600"><img decoding="async" src="images/urad-split.jpg" alt="" width="600" height="600"><img decoding="async" src="images/green-peas.jpg" alt="" width="600" height="600"><img decoding="async" src="images/white-pea-beans.jpg" alt="" width="600" height="600"><img decoding="async" src="images/black-masoor.jpg" alt="" width="600" height="600"><img decoding="async" src="images/kollu.jpg" alt="" width="600" height="600"></div></div></div>
@@ -576,42 +641,42 @@ img.t-img { display: block; }
 
 <section class="newarr" aria-labelledby="na-title">
 <div class="wrap">
-<div class="na-head reveal"><p class="eyebrow">Just added · Millets</p><h2 id="na-title">New in our collection</h2><p>Two everyday millets, cleaned, graded and packed in 50&nbsp;kg bags, now at today’s rate.</p></div>
+<div class="na-head reveal"><p class="eyebrow">New to the collection · Millets</p><h2 id="na-title">Introducing Jowar &amp; Bajra</h2><p>Two heritage millets, carefully cleaned, graded and packed in 50&nbsp;kg bags. Now available at today’s rate.</p></div>
 <div class="na-grid">
 <article class="na-card reveal"><div class="na-img"><img decoding="async" loading="lazy" src="images/jowar.jpg" alt="Jowar (white sorghum) grains" width="600" height="600"><span class="na-tag">New</span></div>
-<div class="na-body"><p class="na-langs"><span lang="hi">ज्वार</span> · <span lang="ta">வெள்ளைச் சோளம்</span></p><h3>Jowar <span>White Sorghum</span></h3><p class="na-desc">Bold, creamy-white grain. Naturally gluten-free, for rotis and flour.</p>
+<div class="na-body"><p class="na-langs"><span lang="hi">ज्वार</span> · <span lang="ta">வெள்ளைச் சோளம்</span></p><h3>Jowar <span>White Sorghum</span></h3><p class="na-desc">Bold, creamy-white grain, naturally gluten-free. Ideal for rotis and fine flour.</p>
 <div class="na-foot"><p class="na-rate">₹47<small>/kg</small></p><p class="na-pack">50 kg bag</p></div><button type="button" class="btn btn-gold na-add" data-k="jowar" data-r="47">Add to order list</button></div></article>
 <article class="na-card reveal"><div class="na-img"><img decoding="async" loading="lazy" src="images/bajra.jpg" alt="Bajra (pearl millet) grains" width="600" height="600"><span class="na-tag">New</span></div>
-<div class="na-body"><p class="na-langs"><span lang="hi">बाजरा</span> · <span lang="ta">கம்பு</span></p><h3>Bajra <span>Pearl Millet</span></h3><p class="na-desc">Clean, full, round grain. For kambu koozh, rotis and millet flour.</p>
+<div class="na-body"><p class="na-langs"><span lang="hi">बाजरा</span> · <span lang="ta">கம்பு</span></p><h3>Bajra <span>Pearl Millet</span></h3><p class="na-desc">Full, uniform, well-cleaned grain. Ideal for kambu koozh, rotis and millet flour.</p>
 <div class="na-foot"><p class="na-rate">₹67<small>/kg</small></p><p class="na-pack">50 kg bag</p></div><button type="button" class="btn btn-gold na-add" data-k="bajra" data-r="67">Add to order list</button></div></article>
 </div>
 </div>
 </section>
 <section id="today" class="today">
 <div class="wrap">
-<div class="sec-head reveal"><div><p class="eyebrow">Updated every morning</p><h2>Today’s rates <span class="t-date"><i class="live"></i><span id="t-date"></span></span></h2></div><p>Rates per kg, ex-godown Sowcarpet, Chennai. Where a product has more than one rate, each is a different size or grade. Tap a rate to add it to your order list.</p></div>
-<div class="t-tools"><input id="t-search" type="search" placeholder="Search a product…" aria-label="Search today's rates"><div class="t-cats" role="group" aria-label="Filter rates"><button type="button" class="t-cat on" data-c="all">All</button><button type="button" class="t-cat" data-c="Whole pulses">Whole</button><button type="button" class="t-cat" data-c="Dals">Dals</button><button type="button" class="t-cat" data-c="Beans & cowpeas">Beans</button><button type="button" class="t-cat" data-c="Peas, lentils & groundnut">Peas &amp; nuts</button><button type="button" class="t-cat" data-c="Millets">Millets</button></div></div>
+<div class="sec-head reveal"><div><p class="eyebrow">Updated every morning</p><h2>Today’s rates <span class="t-date"><i class="live"></i><span id="t-date"></span></span></h2></div><p>Rates per kg, ex-godown Sowcarpet, Chennai. Where more than one rate is shown, each reflects a different size or grade. Select a rate to add it to your order list.</p></div>
+<div class="t-tools"><input id="t-search" type="search" placeholder="Search a variety…" aria-label="Search today's rates"><div class="t-cats" role="group" aria-label="Filter rates"><button type="button" class="t-cat on" data-c="all">All</button><button type="button" class="t-cat" data-c="Whole pulses">Whole</button><button type="button" class="t-cat" data-c="Dals">Dals</button><button type="button" class="t-cat" data-c="Beans & cowpeas">Beans</button><button type="button" class="t-cat" data-c="Peas, lentils & groundnut">Peas &amp; nuts</button><button type="button" class="t-cat" data-c="Millets">Millets</button></div></div>
 <ul class="t-list" id="t-list"></ul>
-<p class="t-note">Rates change daily with the market. Your final rate, and delivery charges if any, are confirmed on WhatsApp before billing.</p>
+<p class="t-note">Rates follow the market daily. Your final rate and any delivery charges are confirmed on WhatsApp before invoicing.</p>
 </div>
 </section>
 <section id="rates">
 <div class="wrap">
-<div class="sec-head reveal"><div><p class="eyebrow">Order in minutes</p><h2>Make your order list, send it in one message</h2></div><p>Prices follow the market every day. Add the varieties and bags you need, and we reply on WhatsApp with today’s rate. One bag or many, every order is welcome.</p></div>
+<div class="sec-head reveal"><div><p class="eyebrow">Ordering, simplified</p><h2>Compose your order list, send it in a single message</h2></div><p>Select the varieties and number of bags you require, and our team will reply on WhatsApp with today’s confirmed rate. From a single bag to a full consignment, every order receives the same care.</p></div>
 <div class="rates-grid">
 <div class="how reveal">
 <h3 class="how-title">How ordering works</h3>
 <ol class="steps">
-<li><div><strong>Send your order list</strong><p>Add products and bags here, or simply WhatsApp us on +91 90420 68665.</p></div></li>
-<li><div><strong>Receive today’s rate</strong><p>We reply on WhatsApp with the day’s price for your list.</p></div></li>
-<li><div><strong>Confirm, and get your bill</strong><p>Once you confirm, we send the bill for your order.</p></div></li>
-<li><div><strong>Pay and share the screenshot</strong><p>Pay by UPI or bank transfer and share the payment screenshot on WhatsApp.</p></div></li>
-<li><div><strong>Dispatch</strong><p>Your bags are loaded and dispatched from Sowcarpet, with delivery across India.</p></div></li>
+<li><div><strong>Share your order list</strong><p>Compose it here, or message us directly on +91 90420 68665.</p></div></li>
+<li><div><strong>Receive today’s rate</strong><p>We confirm the day’s rate for your list on WhatsApp.</p></div></li>
+<li><div><strong>Confirm and receive your invoice</strong><p>Upon confirmation, we issue a GST invoice for your order.</p></div></li>
+<li><div><strong>Complete your payment</strong><p>Pay by UPI or bank transfer and share the confirmation on WhatsApp.</p></div></li>
+<li><div><strong>Dispatch</strong><p>Your consignment is loaded at Sowcarpet and delivered across India.</p></div></li>
 </ol>
 <div class="facts">
 <div><b>30 kg</b><span>Standard bag</span></div>
-<div><b>50 kg</b><span>Groundnut, mochai, urad gundu &amp; badha uland</span></div>
-<div><b>India</b><span>Delivery across the country</span></div>
+<div><b>50 kg</b><span>Groundnut, mochai, urad, toor &amp; millets</span></div>
+<div><b>India</b><span>Pan-India delivery</span></div>
 </div>
 </div>
 <form class="form reveal" id="enq" novalidate>
@@ -623,18 +688,18 @@ img.t-img { display: block; }
 </div>
 <ul class="olist" id="olist" aria-live="polite"></ul>
 <p class="o-est" id="o-est" hidden></p>
-<p class="olist-empty" id="olist-empty">Your list is empty. Add a product above, or tap <b>Add to order list</b> on any product.</p>
+<p class="olist-empty" id="olist-empty">Your order list is empty. Add a variety above, or select <b>Add to order list</b> on any product.</p>
 <div class="row2">
 <label for="f-city">Delivery to (city) *<input id="f-city" placeholder="e.g. Madurai" autocomplete="address-level2" required aria-required="true"></label>
 <label for="f-name">Shop name *<input id="f-name" placeholder="Your shop / business name" autocomplete="organization" required aria-required="true"></label>
 </div>
 <a class="btn btn-gold send-btn is-off" id="f-send" href="https://wa.me/919042068665" aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg>Send order list on WhatsApp</a>
 <p class="f-err" id="f-err" hidden></p>
-<p class="note">Opens WhatsApp with your full list ready for +91 90420 68665. We reply with today’s rate.</p>
+<p class="note">Opens WhatsApp with your complete list, ready to send to +91 90420 68665. We reply with today’s rate.</p>
 </form>
 </div>
 <div class="community reveal" data-link="community" hidden>
-<div><p class="eyebrow">WhatsApp Community</p><h3>Daily stock updates &amp; new arrivals</h3><p>Join our WhatsApp Community to see what’s in stock every day.</p></div>
+<div><p class="eyebrow">WhatsApp Community</p><h3>Daily availability &amp; new arrivals</h3><p>Join our WhatsApp Community for each morning’s stock and the latest arrivals.</p></div>
 <div class="comm-right"><img class="comm-qr" src="images/community-qr.png" alt="QR code to join the Vardhi Impex WhatsApp Community" width="120" height="120" loading="lazy"><a class="btn btn-gold" data-href="community" href="#">Join the community</a></div>
 </div>
 </div>
@@ -646,7 +711,7 @@ img.t-img { display: block; }
 <p class="eyebrow">Our heritage</p>
 <h2 id="heritage-title">Established 2011. Fifteen years in the heart of Chennai’s grain trade</h2>
 <p>Vardhi Impex was established in 2011 on Varadha Muthiappan Street, Sowcarpet, the historic centre of Chennai’s grain and pulses trade. For over fifteen years we have supplied traders, retailers, hotels, caterers and food businesses with pulses that are inspected lot by lot, packed to exact weight and dispatched on time from Sowcarpet.</p>
-<p>Most of our business comes from customers who have bought from us for years, and from the people they recommend us to. That trust is earned the same way every day: consistent quality, honest weight, fair market rates and clear communication on every order.</p>
+<p>Much of our business comes from customers who have trusted us for years, and from those they recommend. That trust is earned the same way every day: consistent quality, honest weight, fair market rates and clear communication on every order.</p>
 <div class="motto" role="note">
 <span class="motto-rule" aria-hidden="true"></span>
 <p class="motto-en" lang="en">15 years in Sowcarpet.<br>One quality. One promise.</p>
@@ -662,11 +727,11 @@ img.t-img { display: block; }
 <div class="sec-head reveal"><div><p class="eyebrow">The Vardhi standard</p><h2>Quality you can trust</h2></div><p>Four principles guide every consignment we dispatch, from the first bag to the last.</p></div>
 <div class="pillars">
 <div class="pillar reveal"><b>01</b><h3>Discerning selection</h3><p>Every lot is assessed for size, colour and cleanliness before it leaves Sowcarpet.</p></div>
-<div class="pillar reveal"><b>02</b><h3>Exact weight</h3><p>Uniform 30 kg bags, with 50 kg formats for raw groundnut and mochai.</p></div>
+<div class="pillar reveal"><b>02</b><h3>Exact weight</h3><p>Uniform 30&nbsp;kg bags, with 50&nbsp;kg formats for groundnut, mochai, urad and millets.</p></div>
 <div class="pillar reveal"><b>03</b><h3>Dependable supply</h3><p>Consistent availability for recurring orders, delivered across India.</p></div>
 <div class="pillar reveal"><b>04</b><h3>Transparent dealing</h3><p>Clear daily pricing and courteous, straightforward service on every order.</p></div>
 </div>
-<div class="praise reveal"><p class="praise-lead">Since 2011, built on repeat business and word of mouth.</p><p class="praise-sub">Across our counter in Sowcarpet, customers tell us they return for three things:</p><ul><li><b>Consistent quality</b><span>The same grade, lot after lot</span></li><li><b>Exact weight</b><span>Every bag a full 30 or 50 kg</span></li><li><b>Fair, transparent rates</b><span>Quoted fresh with the market each day</span></li></ul></div>
+<div class="praise reveal"><p class="praise-lead">Since 2011, built on repeat business and word of mouth.</p><p class="praise-sub">Across our counter in Sowcarpet, customers tell us they return for three reasons:</p><ul><li><b>Consistent quality</b><span>The same grade, lot after lot</span></li><li><b>Exact weight</b><span>Every bag a full 30 or 50 kg</span></li><li><b>Fair, transparent rates</b><span>Quoted fresh with the market each day</span></li></ul></div>
 </div>
 </section>
 <section id="products">
@@ -896,9 +961,9 @@ img.t-img { display: block; }
 </div>
 <div class="stage" id="stage">
 <canvas id="pour" aria-hidden="true"></canvas>
-<p class="stage-hint"><span class="dot"></span><span class="hint-fine">Move your cursor to pour</span><span class="hint-touch">Touch and drag to pour</span><span class="hint-extra"> · every colour is a grain from our collection</span></p>
+<p class="stage-hint"><span class="dot"></span><span class="hint-fine">Move your cursor to pour</span><span class="hint-touch">Touch and drag to pour</span><span class="hint-extra"> · each colour is a grain from our collection</span></p>
 <ul class="legend" aria-label="Grains in the pour">
-<li><i style="background:#7E9A2E"></i>Moong</li><li><i style="background:#E07A3A"></i>Masoor</li><li><i style="background:#A8653A"></i>Desi chana</li><li><i style="background:#2B2A28"></i>Urad</li><li><i style="background:#8E1F2A"></i>Rajma</li><li><i style="background:#E9DDBF"></i>White peas</li><li><i style="background:#C98A6B"></i>Groundnut</li>
+<li><i style="background:#7E9A2E"></i>Moong</li><li><i style="background:#E07A3A"></i>Masoor</li><li><i style="background:#A8653A"></i>Desi chana</li><li><i style="background:#2B2A28"></i>Urad</li><li><i style="background:#8E1F2A"></i>Rajma</li><li><i style="background:#E9DDBF"></i>White peas</li><li><i style="background:#C98A6B"></i>Groundnut</li><li><i style="background:#E4D6B0"></i>Jowar</li><li><i style="background:#8F8E78"></i>Bajra</li>
 </ul>
 </div>
 </section>
@@ -935,7 +1000,7 @@ img.t-img { display: block; }
 </div>
 </footer>
 
-<a class="float-list" id="float-list" href="#rates" hidden><span class="fl-l">Order list</span> <b id="float-n">0</b><span class="fl-r">bags · Review &amp; send →</span></a>
+<a class="float-list" id="float-list" href="#rates" hidden><span class="fl-l">Order list</span> <b id="float-n">0</b><span class="fl-r">bags · Review &amp; send</span></a>
 <div class="toast" id="toast" role="status"></div>
 <a class="float-wa" href="https://wa.me/919042068665?text=Hi%20Vardhi%20Impex%2C%20I%20want%20to%20place%20an%20order." aria-label="Chat with Vardhi Impex on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg></a>
 
@@ -1123,7 +1188,7 @@ img.t-img { display: block; }
     var stage = $('stage'), cv = $('pour'); if (!cv || !cv.getContext) return;
     var ctx = cv.getContext('2d');
     var pile = document.createElement('canvas'), pctx = pile.getContext('2d');
-    var GR = [['#7E9A2E',5,4],['#6F8A25',5,4],['#E07A3A',4,3.6],['#A8653A',5,4.6],['#2B2A28',4.6,3.6],['#8E1F2A',7,4],['#E9DDBF',5,5],['#C98A6B',6.5,4.2]];
+    var GR = [['#7E9A2E',5,4],['#6F8A25',5,4],['#E07A3A',4,3.6],['#A8653A',5,4.6],['#2B2A28',4.6,3.6],['#8E1F2A',7,4],['#E9DDBF',5,5],['#C98A6B',6.5,4.2],['#E4D6B0',3.6,3.4],['#8F8E78',2.8,2.6],['#9C8F79',2.8,2.6]];
     var W = 0, H = 0, dpr = 1, COL = 4, heights, grains = [], pourX = 0.5, target = 0.5, auto = true, lastMove = 0, running = false, fading = 0, t = 0;
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     function size() {
@@ -1148,13 +1213,37 @@ img.t-img { display: block; }
       var x = i * COL + (Math.random() - .5) * COL, y = H - heights[i] - p.g[2] / 2;
       drawGrain(pctx, x, y, p.g, p.rot);
       heights[i] += p.g[2] * .42;
-      if (heights[i] > H * .62 && !fading) fading = 1;
+    }
+    var sinking = false, sinkAcc = 0;
+    function land(p, i0) {
+      var i = i0;
+      for (var n = 0; n < 40; n++) {
+        var l = i > 0 ? heights[i - 1] : 1e9, r = i < heights.length - 1 ? heights[i + 1] : 1e9, hh = heights[i];
+        if (l < hh - 3 && (l <= r || Math.random() < .5)) i--; else if (r < hh - 3) i++; else break;
+      }
+      p.land = true; p.lt = 0; p.sx = p.x; p.sy = p.y; p.sink0 = sinkAcc;
+      p.tx = i * COL + (Math.random() - .5) * COL; p.ty = H - heights[i] - p.g[2] / 2;
+      p.ld = 6 + Math.min(18, Math.abs(i - i0) * 1.6); p.hop = 1.5 + Math.random() * 2.5;
+      heights[i] += p.g[2] * .42;
+    }
+    function sink() {
+      var mx = 0; for (var q = 0; q < heights.length; q++) if (heights[q] > mx) mx = heights[q];
+      if (!sinking && mx > H * .58) sinking = true;
+      if (sinking && mx < H * .36) sinking = false;
+      if (!sinking) return;
+      var d = 0.6;
+      pctx.save(); pctx.setTransform(1, 0, 0, 1, 0, 0); pctx.globalCompositeOperation = 'copy';
+      pctx.drawImage(pile, 0, 0, pile.width, pile.height - d * dpr, 0, d * dpr, pile.width, pile.height - d * dpr);
+      pctx.restore();
+      for (var q2 = 0; q2 < heights.length; q2++) heights[q2] = Math.max(0, heights[q2] - d);
+      sinkAcc += d;
     }
     function frame() {
       if (!running) return;
+      sink();
       t += 1;
       if (auto && performance.now() - lastMove > 2500) target = .5 + .38 * Math.sin(t / 140);
-      pourX += (target - pourX) * .08;
+      pourX += (target - pourX) * .06;
       if (!fading) for (var k = 0; k < 7; k++) {
         var g = GR[(Math.random() * GR.length) | 0];
         grains.push({ x: pourX * W + (Math.random() - .5) * 18, y: -10 - Math.random() * 30, vx: (Math.random() - .5) * .8, vy: Math.random() * 2, g: g, rot: Math.random() * 6.28, vr: (Math.random() - .5) * .3 });
@@ -1170,7 +1259,15 @@ img.t-img { display: block; }
         var p = grains[j];
         p.vy += .35; p.x += p.vx; p.y += p.vy; p.rot += p.vr;
         var i = Math.max(0, Math.min(heights.length - 1, Math.round(p.x / COL)));
-        if (p.y >= H - heights[i] - p.g[2] / 2) { if (!fading) settle(p); }
+        if (p.land) {
+          p.lt += 1; var e = 1 - Math.pow(1 - Math.min(1, p.lt / p.ld), 3);
+          var lx = p.sx + (p.tx - p.sx) * e, ly = p.sy + (p.ty - p.sy) * e - Math.sin(e * Math.PI) * p.hop;
+          p.rot += p.vr * (1 - e);
+          if (p.lt >= p.ld) { drawGrain(pctx, p.tx, p.ty + sinkAcc - p.sink0, p.g, p.rot); }
+          else { drawGrain(ctx, lx, ly + sinkAcc - p.sink0, p.g, p.rot); keep.push(p); }
+          continue;
+        }
+        if (p.y >= H - heights[i] - p.g[2] / 2) { land(p, i); keep.push(p); }
         else { drawGrain(ctx, p.x, p.y, p.g, p.rot); keep.push(p); }
       }
       grains = keep;
@@ -1212,6 +1309,79 @@ img.t-img { display: block; }
     els.forEach(function (el) { io.observe(el); });
     setTimeout(function () { els.forEach(function (el) { el.classList.remove('pre'); }); }, 6000);
   }
+})();
+</script>
+
+<script>
+/* ===== v12 · luxury motion layer ===== */
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+  var root = document.documentElement;
+  // hero: wrap each headline line for the masked reveal
+  document.querySelectorAll('.hero h1 .line').forEach(function (l) { var i = document.createElement('i'); while (l.firstChild) i.appendChild(l.firstChild); l.appendChild(i); });
+  requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add('v12-go'); }); });
+  if (reduce) return;
+  var hero = document.querySelector('.hero');
+  // cursor light
+  if (hero && fine) {
+    var g = document.createElement('div'); g.className = 'hero-glow'; hero.appendChild(g);
+    hero.addEventListener('pointermove', function (e) { var r = hero.getBoundingClientRect(); g.style.setProperty('--gx', (e.clientX - r.left) + 'px'); g.style.setProperty('--gy', (e.clientY - r.top) + 'px'); });
+  }
+  // gentle parallax on the grain wall (wide screens)
+  var cols = document.querySelectorAll('.wall-col'), copy = document.querySelector('.hero-copy');
+  var speeds = [-0.10, 0.06, -0.16], ticking = false;
+  function para() {
+    ticking = false; var y = window.scrollY; if (y > window.innerHeight * 1.2) return;
+    if (window.innerWidth > 900) cols.forEach(function (c, i) { c.style.transform = 'translate3d(0,' + (y * speeds[i % 3]).toFixed(1) + 'px,0)'; });
+    if (copy && window.innerWidth > 900) { copy.style.transform = 'translate3d(0,' + (y * 0.12).toFixed(1) + 'px,0)'; copy.style.opacity = Math.max(0, 1 - y / (window.innerHeight * .9)).toFixed(3); }
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(para); } }, { passive: true });
+  // product cards rise in, one after another
+  if ('IntersectionObserver' in window) {
+    var cards = [].slice.call(document.querySelectorAll('#grid .card, .na-card')).filter(function (c) { return c.getBoundingClientRect().top > window.innerHeight; });
+    cards.forEach(function (c) { c.classList.remove('reveal', 'pre'); c.classList.add('lx-pre'); });
+    var q = [], qt = null;
+    function flush() { q.forEach(function (c, i) { setTimeout(function () { c.classList.add('lx-in'); c.classList.remove('lx-pre'); }, i * 90); }); q = []; qt = null; }
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { q.push(e.target); io.unobserve(e.target); } }); if (q.length && !qt) qt = setTimeout(flush, 20); }, { rootMargin: '0px 0px -6% 0px' });
+    cards.forEach(function (c) { io.observe(c); });
+    setTimeout(function () { cards.forEach(function (c) { c.classList.remove('lx-pre'); c.classList.add('lx-in'); }); }, 9000);
+  }
+  // filters: visible cards / rows glide in
+  function glide(list) {
+    var n = 0; list.forEach(function (el) { if (el.offsetParent === null) return; if (n > 14) return;
+      el.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 750, delay: n * 45, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' }); n++; });
+  }
+  document.querySelectorAll('.chip').forEach(function (c) { c.addEventListener('click', function () { setTimeout(function () { glide([].slice.call(document.querySelectorAll('#grid .card:not(.out)'))); }, 0); }); });
+  document.querySelectorAll('.t-cat').forEach(function (c) { c.addEventListener('click', function () { setTimeout(function () { glide([].slice.call(document.querySelectorAll('#t-list .t-row:not([hidden])'))); }, 0); }); });
+  // add to order list: the grain flies into the order button
+  var last = null;
+  document.addEventListener('pointerdown', function (e) {
+    var b = e.target.closest('button, a'); if (!b) return;
+    var host = b.closest('.t-row, .na-card, dialog, .card, .form');
+    var img = host && host.querySelector('img');
+    last = { x: e.clientX, y: e.clientY, src: img ? img.currentSrc || img.src : null, t: Date.now() };
+  }, true);
+  var fl = document.getElementById('float-list'), fn = document.getElementById('float-n'), prev = fn ? parseInt(fn.textContent, 10) || 0 : 0;
+  if (fn) new MutationObserver(function () {
+    var v = parseInt(fn.textContent, 10) || 0;
+    if (v > prev && last && Date.now() - last.t < 1500 && fl && !fl.hidden) {
+      var r = fl.getBoundingClientRect(), tx = r.left + 30 - 23, ty = r.top + r.height / 2 - 23;
+      var d = document.createElement('div'); d.className = 'lx-fly';
+      if (last.src) { var im = document.createElement('img'); im.src = last.src; im.alt = ''; d.appendChild(im); } else d.style.background = 'var(--gold)';
+      d.style.left = '0px'; d.style.top = '0px'; document.body.appendChild(d);
+      var sx = last.x - 23, sy = last.y - 23, mx = (sx + tx) / 2, my = Math.min(sy, ty) - 120;
+      var a = d.animate([
+        { transform: 'translate(' + sx + 'px,' + sy + 'px) scale(.6)', opacity: 0 },
+        { transform: 'translate(' + sx + 'px,' + (sy - 10) + 'px) scale(1)', opacity: 1, offset: .12 },
+        { transform: 'translate(' + mx + 'px,' + my + 'px) scale(.9)', opacity: 1, offset: .55 },
+        { transform: 'translate(' + tx + 'px,' + ty + 'px) scale(.35)', opacity: .2 }
+      ], { duration: 950, easing: 'cubic-bezier(.45,.05,.25,1)' });
+      a.onfinish = function () { d.remove(); fl.classList.remove('bump'); void fl.offsetWidth; fl.classList.add('bump'); };
+    } else if (v > prev && fl) { fl.classList.remove('bump'); void fl.offsetWidth; fl.classList.add('bump'); }
+    prev = v;
+    var fr = fl && fl.querySelector('.fl-r'); if (fr) fr.textContent = (v === 1 ? 'bag' : 'bags') + ' · Review & send';
+  }).observe(fn, { childList: true, characterData: true, subtree: true });
 })();
 </script>
 </body>
