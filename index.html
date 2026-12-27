@@ -6,7 +6,7 @@
 <title>Vardhi Impex</title>
 <meta name="description" content="Vardhi Impex, established 2011. Wholesale supplier of pulses, grains and lentils from Sowcarpet, Chennai: graded lots, exact-weight 30 kg and 50 kg bags, delivery across India and export from Chennai port.">
 <meta property="og:title" content="Vardhi Impex – Pulses, Grains & Lentils">
-<meta property="og:description" content="15+ years in Sowcarpet, Chennai. Wholesale & export. 24 products, 30 kg & 50 kg bags, delivery across India.">
+<meta property="og:description" content="15+ years in Sowcarpet, Chennai. Wholesale & export. 26 products, 30 kg & 50 kg bags, delivery across India.">
 <meta property="og:image" content="images/og.jpg">
 <meta name="theme-color" content="#16291D">
 <link rel="icon" href="images/logo.png">
@@ -482,6 +482,43 @@ img.t-img { display: block; }
   .fl-r { display: inline; }
   .t-tools input { max-width: none; }
 }
+
+/* ---- v11 refresh: new arrivals, cards, polish ---- */
+.newarr { background: var(--green); color: var(--ivory); padding: 88px 0; position: relative; overflow: hidden; }
+.newarr::before { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 50% at 85% 0%, rgba(205,174,98,.16), transparent 70%); pointer-events: none; }
+.na-head { max-width: 640px; margin-bottom: 44px; position: relative; }
+.na-head .eyebrow { color: var(--gold); }
+.na-head h2 { font: 400 clamp(34px,5vw,54px)/1.05 var(--display); margin: 10px 0 14px; color: var(--ivory); }
+.na-head p:last-child { margin: 0; color: rgba(244,239,227,.78); font-size: 17px; }
+.na-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 28px; position: relative; }
+.na-card { display: grid; grid-template-columns: 44% 1fr; background: rgba(244,239,227,.04); border: 1px solid rgba(205,174,98,.28); border-radius: 18px; overflow: hidden; transition: transform .5s var(--ease), border-color .5s var(--ease), box-shadow .5s var(--ease); }
+.na-card:hover { transform: translateY(-4px); border-color: rgba(205,174,98,.6); box-shadow: 0 24px 60px rgba(0,0,0,.28); }
+.na-img { position: relative; min-height: 100%; }
+.na-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.2s var(--ease); }
+.na-card:hover .na-img img { transform: scale(1.05); }
+.na-tag, .card-new { position: absolute; top: 14px; left: 14px; padding: 5px 12px; border-radius: 999px; background: var(--gold); color: var(--green); font: 700 11px var(--sans); letter-spacing: .16em; text-transform: uppercase; }
+.na-body { padding: 28px 28px 26px; display: flex; flex-direction: column; }
+.na-langs { margin: 0; font-size: 14px; color: rgba(244,239,227,.7); }
+.na-body h3 { font: 400 38px/1 var(--display); margin: 10px 0 8px; color: var(--ivory); }
+.na-body h3 span { display: block; font: italic 400 17px/1.4 var(--serif); color: var(--gold); margin-top: 6px; }
+.na-desc { margin: 6px 0 18px; color: rgba(244,239,227,.8); font-size: 15px; }
+.na-foot { display: flex; align-items: baseline; justify-content: space-between; border-top: 1px solid rgba(205,174,98,.3); padding-top: 14px; margin-top: auto; }
+.na-rate { margin: 0; font: 400 40px/1 var(--display); color: var(--gold); }
+.na-rate small { font: 500 14px var(--sans); color: rgba(244,239,227,.7); margin-left: 2px; }
+.na-pack { margin: 0; font: 500 12px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: rgba(244,239,227,.75); }
+.na-add { margin-top: 18px; width: 100%; justify-content: center; }
+.t-new { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: var(--gold); color: var(--green); font: 700 10px var(--sans); letter-spacing: .12em; text-transform: uppercase; vertical-align: 2px; }
+.card-img { border-radius: 14px; box-shadow: 0 1px 0 rgba(26,30,25,.04), 0 14px 34px -18px rgba(22,41,29,.35); transition: box-shadow .5s var(--ease), transform .5s var(--ease); }
+.card-btn:hover .card-img { box-shadow: 0 1px 0 rgba(26,30,25,.04), 0 24px 48px -18px rgba(22,41,29,.45); transform: translateY(-3px); }
+.chip { transition: background .3s var(--ease), border-color .3s var(--ease), color .3s var(--ease), transform .2s var(--ease); }
+.chip:active { transform: scale(.97); }
+.btn { transition: transform .2s var(--ease), box-shadow .3s var(--ease), background .3s var(--ease); }
+.btn-gold:hover { box-shadow: 0 10px 28px -10px rgba(205,174,98,.7); transform: translateY(-1px); }
+.t-row { transition: background .3s var(--ease); border-radius: 10px; }
+.t-row:hover { background: rgba(205,174,98,.07); }
+.t-img { border-radius: 10px; }
+@media (max-width: 860px) { .na-grid { grid-template-columns: 1fr; } .newarr { padding: 64px 0; } }
+@media (max-width: 520px) { .na-card { grid-template-columns: 1fr; } .na-img { aspect-ratio: 16/10; } .na-body { padding: 22px; } .na-body h3 { font-size: 32px; } }
 </style>
 </head>
 <body>
@@ -499,7 +536,7 @@ img.t-img { display: block; }
 <div class="hero-copy">
 <p class="eyebrow">Established 2011 · Sowcarpet, Chennai</p>
 <h1><span class="line">Pulses,</span><span class="line">Grains <em>&amp;</em></span><span class="line">Lentils</span></h1>
-<p class="lead">Wholesale supplier of Indian pulses, grains and lentils since 2011. Every lot is graded for size, colour and cleanliness, packed in exact-weight 30&nbsp;kg and 50&nbsp;kg bags, and dispatched to traders, retailers, hotels and caterers across India, with export from Chennai port.</p>
+<p class="lead">Wholesale supplier of Indian pulses, millets, grains and lentils since 2011. Every lot is graded for size, colour and cleanliness, packed in exact-weight 30&nbsp;kg and 50&nbsp;kg bags, and dispatched to traders, retailers, hotels and caterers across India, with export from Chennai port.</p>
 <div class="actions"><a class="btn btn-gold" href="#today">See today’s rates &amp; order</a><a class="btn btn-ghost" href="https://wa.me/919042068665?text=Hi%20Vardhi%20Impex%2C%20I%20want%20to%20place%20an%20order.">Order on WhatsApp</a></div>
 <div class="hero-stats"><div><b>Est. 2011</b><span>Sowcarpet, Chennai</span></div><div><b>30 &amp; 50 kg</b><span>Bag formats</span></div><div><b>15+ years</b><span>In the grain trade</span></div></div>
 </div>
@@ -537,10 +574,23 @@ img.t-img { display: block; }
 
 
 
+<section class="newarr" aria-labelledby="na-title">
+<div class="wrap">
+<div class="na-head reveal"><p class="eyebrow">Just added · Millets</p><h2 id="na-title">New in our collection</h2><p>Two everyday millets, cleaned, graded and packed in 50&nbsp;kg bags, now at today’s rate.</p></div>
+<div class="na-grid">
+<article class="na-card reveal"><div class="na-img"><img decoding="async" loading="lazy" src="images/jowar.jpg" alt="Jowar (white sorghum) grains" width="600" height="600"><span class="na-tag">New</span></div>
+<div class="na-body"><p class="na-langs"><span lang="hi">ज्वार</span> · <span lang="ta">வெள்ளைச் சோளம்</span></p><h3>Jowar <span>White Sorghum</span></h3><p class="na-desc">Bold, creamy-white grain. Naturally gluten-free, for rotis and flour.</p>
+<div class="na-foot"><p class="na-rate">₹47<small>/kg</small></p><p class="na-pack">50 kg bag</p></div><button type="button" class="btn btn-gold na-add" data-k="jowar" data-r="47">Add to order list</button></div></article>
+<article class="na-card reveal"><div class="na-img"><img decoding="async" loading="lazy" src="images/bajra.jpg" alt="Bajra (pearl millet) grains" width="600" height="600"><span class="na-tag">New</span></div>
+<div class="na-body"><p class="na-langs"><span lang="hi">बाजरा</span> · <span lang="ta">கம்பு</span></p><h3>Bajra <span>Pearl Millet</span></h3><p class="na-desc">Clean, full, round grain. For kambu koozh, rotis and millet flour.</p>
+<div class="na-foot"><p class="na-rate">₹67<small>/kg</small></p><p class="na-pack">50 kg bag</p></div><button type="button" class="btn btn-gold na-add" data-k="bajra" data-r="67">Add to order list</button></div></article>
+</div>
+</div>
+</section>
 <section id="today" class="today">
 <div class="wrap">
 <div class="sec-head reveal"><div><p class="eyebrow">Updated every morning</p><h2>Today’s rates <span class="t-date"><i class="live"></i><span id="t-date"></span></span></h2></div><p>Rates per kg, ex-godown Sowcarpet, Chennai. Where a product has more than one rate, each is a different size or grade. Tap a rate to add it to your order list.</p></div>
-<div class="t-tools"><input id="t-search" type="search" placeholder="Search a product…" aria-label="Search today's rates"><div class="t-cats" role="group" aria-label="Filter rates"><button type="button" class="t-cat on" data-c="all">All</button><button type="button" class="t-cat" data-c="Whole pulses">Whole</button><button type="button" class="t-cat" data-c="Dals">Dals</button><button type="button" class="t-cat" data-c="Beans & cowpeas">Beans</button><button type="button" class="t-cat" data-c="Peas, lentils & groundnut">Peas &amp; nuts</button></div></div>
+<div class="t-tools"><input id="t-search" type="search" placeholder="Search a product…" aria-label="Search today's rates"><div class="t-cats" role="group" aria-label="Filter rates"><button type="button" class="t-cat on" data-c="all">All</button><button type="button" class="t-cat" data-c="Whole pulses">Whole</button><button type="button" class="t-cat" data-c="Dals">Dals</button><button type="button" class="t-cat" data-c="Beans & cowpeas">Beans</button><button type="button" class="t-cat" data-c="Peas, lentils & groundnut">Peas &amp; nuts</button><button type="button" class="t-cat" data-c="Millets">Millets</button></div></div>
 <ul class="t-list" id="t-list"></ul>
 <p class="t-note">Rates change daily with the market. Your final rate, and delivery charges if any, are confirmed on WhatsApp before billing.</p>
 </div>
@@ -622,7 +672,7 @@ img.t-img { display: block; }
 <section id="products">
 <div class="wrap">
 <div class="sec-head reveal"><div><p class="eyebrow">The collection</p><h2>Our signature collection, one uncompromising standard</h2></div><p>Explore each variety with its English, Hindi and Tamil names, packing format and culinary uses. Seeking a variety not listed here? We source it to your specification.</p></div>
-<div class="chips" role="group" aria-label="Filter products"><button class="chip" aria-pressed="true" data-f="all" type="button">All varieties</button><button class="chip" aria-pressed="false" data-f="whole" type="button">Whole pulses <sup>6</sup></button><button class="chip" aria-pressed="false" data-f="dal" type="button">Dals <sup>7</sup></button><button class="chip" aria-pressed="false" data-f="beans" type="button">Beans & cowpeas <sup>7</sup></button><button class="chip" aria-pressed="false" data-f="other" type="button">Peas, lentils & groundnut <sup>4</sup></button></div>
+<div class="chips" role="group" aria-label="Filter products"><button class="chip" aria-pressed="true" data-f="all" type="button">All varieties</button><button class="chip" aria-pressed="false" data-f="whole" type="button">Whole pulses <sup>6</sup></button><button class="chip" aria-pressed="false" data-f="dal" type="button">Dals <sup>7</sup></button><button class="chip" aria-pressed="false" data-f="beans" type="button">Beans & cowpeas <sup>7</sup></button><button class="chip" aria-pressed="false" data-f="other" type="button">Peas, lentils & groundnut <sup>4</sup></button><button class="chip" aria-pressed="false" data-f="millets" type="button">Millets <sup>2</sup></button></div>
 <ul class="grid" id="grid"><li class="card" data-cat="whole">
 <button class="card-btn" type="button" data-k="green-moong" aria-label="View details for Green Mung Beans">
 <span class="card-img"><img decoding="async" src="images/green-moong.jpg" alt="" loading="lazy" width="600" height="600"></span>
@@ -786,11 +836,25 @@ img.t-img { display: block; }
 <span class="card-pack">30 / 50 kg bag</span>
 </button></li><li class="card" data-cat="dal">
 <button class="card-btn" type="button" data-k="fried-gram" aria-label="View details for Roasted Gram Dal (Fried Gram)">
-<span class="card-img"><span class="card-ph">Photo coming soon</span></span>
+<span class="card-img"><img decoding="async" src="images/fried-gram.jpg" alt="" loading="lazy" width="600" height="600"></span>
 <span class="card-meta"><span class="card-no">24</span><span class="card-cat">Dals</span></span>
 <span class="card-name">Roasted Gram Dal (Fried Gram)</span>
 <span class="card-langs"><span lang="hi">भुना चना</span> · <span lang="ta">பொட்டுக்கடலை</span></span>
 <span class="card-pack">30 kg bag</span>
+</button></li><li class="card" data-cat="millets">
+<button class="card-btn" type="button" data-k="jowar" aria-label="View details for Jowar (White Sorghum)">
+<span class="card-img"><img decoding="async" src="images/jowar.jpg" alt="" loading="lazy" width="600" height="600"><span class="card-new">New</span></span>
+<span class="card-meta"><span class="card-no">25</span><span class="card-cat">Millets</span></span>
+<span class="card-name">Jowar (White Sorghum)</span>
+<span class="card-langs"><span lang="hi">ज्वार</span> · <span lang="ta">வெள்ளைச் சோளம்</span></span>
+<span class="card-pack">50 kg bag</span>
+</button></li><li class="card" data-cat="millets">
+<button class="card-btn" type="button" data-k="bajra" aria-label="View details for Bajra (Pearl Millet)">
+<span class="card-img"><img decoding="async" src="images/bajra.jpg" alt="" loading="lazy" width="600" height="600"><span class="card-new">New</span></span>
+<span class="card-meta"><span class="card-no">26</span><span class="card-cat">Millets</span></span>
+<span class="card-name">Bajra (Pearl Millet)</span>
+<span class="card-langs"><span lang="hi">बाजरा</span> · <span lang="ta">கம்பு</span></span>
+<span class="card-pack">50 kg bag</span>
 </button></li></ul>
 <div class="source reveal"><div><p class="eyebrow">Bespoke sourcing</p><p class="source-t">Need a variety not listed here?</p><p class="source-s">Through our network in Chennai’s grain market, we source pulses, grains and lentils to your specification, quantity and destination.</p></div><a class="btn btn-dark" href="https://wa.me/919042068665?text=Hi%20Vardhi%20Impex%2C%20I%20am%20looking%20for%20a%20variety%20not%20listed%20on%20your%20website%3A%20">Share your requirement</a></div>
 </div>
@@ -898,8 +962,8 @@ img.t-img { display: block; }
 
   // product quick view
   // ===== TODAY'S RATES (update daily) =====
-  var RATES = {"date": "2026-12-15", "items": [["green-moong", [96, 99, 103, 105, 109, 115]], ["moong-split", [105, 108]], ["chickpeas", [85, 102, 107, 113, 126, 130]], ["desi-chana", [85, 90, 105, 107]], ["black-urad", [108]], ["urad-split", [113]], ["urad-white", [117]], ["urad-gundu", [120, 126]], ["toor-dal", [135, 149, 155]], ["moong-dal", [100]], ["fried-gram", [112, 114]], ["white-peas", [56]], ["green-peas", [49]], ["raw-groundnut", [161]], ["double-beans", [115]], ["white-pea-beans", [90]], ["mochai", [95]], ["red-masoor", [76]], ["black-masoor", [67]], ["red-kidney", [133]], ["white-kidney", [145]], ["black-eye", [85]], ["red-eye", [105]], ["kollu", [62]]]};
-  var EXTRA = {"urad-gundu": {"name": "White Urad Gota (Urad Gundu)", "pack": "Whole white urad · 50 kg bag", "cat": "Whole pulses", "no": "21", "hi": "उड़द गोटा", "ta": "குண்டு உளுந்து", "img": 1, "en": "Whole Skinless Black Matpe (Urad Gota)", "desc": "Bright, creamy-white whole urad with the skin removed. Bold, round grains that grind into a light, well-risen batter for soft idli and crisp dosa.", "best": "Idli & dosa batter, medu vadai, appalam"}, "toor-dal": {"name": "Split Pigeon Peas (Toor Dal)", "pack": "Split · 30 / 50 kg bag", "cat": "Dals", "no": "22", "hi": "तूर दाल", "ta": "துவரம் பருப்பு", "img": 1, "en": "Split Pigeon Peas (Arhar / Toor Dal)", "desc": "Golden, evenly split pigeon peas that cook to a soft, creamy consistency. The everyday dal of South Indian kitchens, essential for sambar and paruppu.", "best": "Sambar, paruppu, dal tadka, rasam"}, "moong-dal": {"name": "Yellow Mung Dal (Split, Skinless)", "pack": "Split, skinless · 30 / 50 kg bag", "cat": "Dals", "no": "23", "hi": "धुली मूंग दाल", "ta": "பாசிப் பருப்பு", "img": 1, "en": "Split Skinless Mung Beans (Yellow Moong Dal)", "desc": "Bright yellow, skinless split mung beans that cook quickly and digest easily. A versatile dal for payasam, pongal, kootu and light everyday meals.", "best": "Pongal, payasam, kootu, dal, snacks"}, "fried-gram": {"name": "Roasted Gram Dal (Fried Gram)", "pack": "Roasted · 30 kg bag", "cat": "Dals", "no": "24", "hi": "भुना चना", "ta": "பொட்டுக்கடலை", "en": "Roasted Split Chickpeas (Pottukadalai)", "desc": "Crisp, roasted split chickpeas, ready to use without cooking. A staple for coconut chutney, maavu urundai and savoury snack mixes.", "best": "Chutney, maavu urundai, snack mixes"}};
+  var RATES = {"date": "2026-12-15", "items": [["green-moong", [96, 99, 103, 105, 109, 115]], ["moong-split", [105, 108]], ["chickpeas", [85, 102, 107, 113, 126, 130]], ["desi-chana", [85, 90, 105, 107]], ["black-urad", [108]], ["urad-split", [113]], ["urad-white", [117]], ["urad-gundu", [120, 126]], ["toor-dal", [135, 149, 155]], ["moong-dal", [100]], ["fried-gram", [112, 114]], ["white-peas", [56]], ["green-peas", [49]], ["raw-groundnut", [161]], ["double-beans", [115]], ["white-pea-beans", [90]], ["mochai", [95]], ["red-masoor", [76]], ["black-masoor", [67]], ["red-kidney", [133]], ["white-kidney", [145]], ["black-eye", [85]], ["red-eye", [105]], ["kollu", [62]], ["jowar", [47]], ["bajra", [67]]]};
+  var EXTRA = {"urad-gundu": {"name": "White Urad Gota (Urad Gundu)", "pack": "Whole white urad · 50 kg bag", "cat": "Whole pulses", "no": "21", "hi": "उड़द गोटा", "ta": "குண்டு உளுந்து", "img": 1, "en": "Whole Skinless Black Matpe (Urad Gota)", "desc": "Bright, creamy-white whole urad with the skin removed. Bold, round grains that grind into a light, well-risen batter for soft idli and crisp dosa.", "best": "Idli & dosa batter, medu vadai, appalam"}, "toor-dal": {"name": "Split Pigeon Peas (Toor Dal)", "pack": "Split · 30 / 50 kg bag", "cat": "Dals", "no": "22", "hi": "तूर दाल", "ta": "துவரம் பருப்பு", "img": 1, "en": "Split Pigeon Peas (Arhar / Toor Dal)", "desc": "Golden, evenly split pigeon peas that cook to a soft, creamy consistency. The everyday dal of South Indian kitchens, essential for sambar and paruppu.", "best": "Sambar, paruppu, dal tadka, rasam"}, "moong-dal": {"name": "Yellow Mung Dal (Split, Skinless)", "pack": "Split, skinless · 30 / 50 kg bag", "cat": "Dals", "no": "23", "hi": "धुली मूंग दाल", "ta": "பாசிப் பருப்பு", "img": 1, "en": "Split Skinless Mung Beans (Yellow Moong Dal)", "desc": "Bright yellow, skinless split mung beans that cook quickly and digest easily. A versatile dal for payasam, pongal, kootu and light everyday meals.", "best": "Pongal, payasam, kootu, dal, snacks"}, "fried-gram": {"name": "Roasted Gram Dal (Fried Gram)", "pack": "Roasted · 30 kg bag", "cat": "Dals", "no": "24", "hi": "भुना चना", "ta": "பொட்டுக்கடலை", "en": "Roasted Split Chickpeas (Pottukadalai)", "desc": "Crisp, roasted split chickpeas, ready to use without cooking. A staple for coconut chutney, maavu urundai and savoury snack mixes.", "best": "Chutney, maavu urundai, snack mixes", "img": true}, "jowar": {"name": "Jowar (White Sorghum)", "pack": "Whole · 50 kg bag", "cat": "Millets", "no": "25", "hi": "ज्वार", "ta": "வெள்ளைச் சோளம்", "en": "White Sorghum", "img": true, "new": true, "desc": "Bold, creamy-white jowar grains, cleaned and graded for a uniform lot. A naturally gluten-free millet that grinds into soft rotis and wholesome flour.", "best": "Jowar roti, flour, upma, porridge"}, "bajra": {"name": "Bajra (Pearl Millet)", "pack": "Whole · 50 kg bag", "cat": "Millets", "no": "26", "hi": "बाजरा", "ta": "கம்பு", "en": "Pearl Millet", "img": true, "new": true, "desc": "Clean, uniform grey-green pearl millet with a full, round grain. Rich and filling, it is a staple for kambu koozh, rotis and millet flour.", "best": "Kambu koozh, bajra roti, flour, dosa"}};
   Object.keys(EXTRA).forEach(function (k) { P[k] = EXTRA[k]; });
   var dlg = document.getElementById('dlg');
   function $(id) { return document.getElementById(id); }
@@ -996,6 +1060,7 @@ img.t-img { display: block; }
   document.querySelectorAll('.card-btn').forEach(function (b) { b.addEventListener('click', function () { curK = b.dataset.k; }); });
   $('dlg-add').addEventListener('click', function () { if (curK) { add(curK, 1); if (dlg.close) dlg.close(); } });
   render();
+  document.querySelectorAll('.na-add').forEach(function (b) { b.addEventListener('click', function () { add(b.dataset.k, 1, parseInt(b.dataset.r, 10)); }); });
 
   // ---- today's rates list ----
   (function () {
@@ -1009,7 +1074,7 @@ img.t-img { display: block; }
       var th = document.createElement(hasImg ? 'img' : 'span'); th.className = 't-img';
       if (hasImg) { th.src = 'images/' + k + '.jpg'; th.alt = pr.name; th.loading = 'lazy'; th.decoding = 'async'; th.width = 72; th.height = 72; } else { th.textContent = 'Photo soon'; }
       li.appendChild(th);
-      var nm = document.createElement('div'); nm.className = 't-name'; nm.textContent = pr.name;
+      var nm = document.createElement('div'); nm.className = 't-name'; nm.textContent = pr.name; if (pr.new) { var nw = document.createElement('span'); nw.className = 't-new'; nw.textContent = 'New'; nm.appendChild(nw); }
       var sm = document.createElement('small'); sm.textContent = (pr.ta ? pr.ta + ' · ' : '') + pr.pack; nm.appendChild(sm); li.appendChild(nm);
       var fr = document.createElement('div'); fr.className = 't-from';
       if (rs.length) { fr.innerHTML = (rs.length > 1 ? '<small>from </small>' : '') + '₹' + Math.min.apply(null, rs) + '<small>/kg</small>'; }
