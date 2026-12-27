@@ -696,6 +696,20 @@ html, body { overflow-x: clip; }
 .about-body { grid-template-columns: 1fr; }
 .about-lead { max-width: 40em; }
 @media (max-width: 760px) { .about { padding-bottom: 84px; } }
+
+/* v15.2 · tighter spacing between sections */
+#today, #rates, .standard, #products, #export, #contact { padding-top: 84px; padding-bottom: 84px; }
+.heritage { padding: 92px 0 80px; }
+.about { padding-top: 100px; padding-bottom: 88px; }
+.heritage-grid { align-items: start; }
+.heritage { overflow: visible; overflow: clip; }
+@media (min-width: 761px) { .heritage-num { position: sticky; top: 110px; } }
+@media (max-width: 760px) {
+  #today, #rates, .standard, #products, #export, #contact { padding-top: 56px; padding-bottom: 56px; }
+  .heritage { padding: 60px 0 56px; }
+  .about { padding-top: 64px; padding-bottom: 64px; }
+  .ink15 { max-width: 290px; }
+}
 </style>
 </head>
 <body>
