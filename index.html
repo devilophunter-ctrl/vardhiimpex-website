@@ -12,8 +12,8 @@
 <link rel="icon" href="images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400&family=Noto+Sans+Tamil:wght@400&display=swap" rel="stylesheet">
-<script>document.documentElement.classList.add("v12");setTimeout(function(){document.documentElement.classList.add("v12-go")},2600);</script>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400&family=Noto+Sans+Tamil:wght@400&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<script>(function(){var d=document.documentElement;d.classList.add("v12");var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;try{if(rm||sessionStorage.getItem("vi-intro"))d.classList.add("no-intro");else sessionStorage.setItem("vi-intro","1")}catch(e){d.classList.add("no-intro")}setTimeout(function(){d.classList.add("intro-done","v12-go")},3400);})();</script>
 <style>
 :root {
   /* One visual world: Vardhi forest green, aged gold, grain-sack paper. The bold moment is the hero's moving wall of grain; everything after it stays quiet and editorial. */
@@ -584,9 +584,63 @@ dialog::backdrop { animation: lxfade .6s ease; }
   .card.lx-pre, .na-card.lx-pre { opacity: 1; transform: none; }
   .hero-glow { display: none; }
 }
+
+/* ===== v13 · luxury touches ===== */
+.intro { position: fixed; inset: 0; z-index: 300; background: radial-gradient(120% 90% at 50% 40%, #1E3626 0%, #16291D 55%, #0F1E15 100%); display: grid; place-items: center; transition: opacity 1s var(--lux), visibility 1s; }
+.intro-in { text-align: center; }
+.intro img { width: min(340px, 68vw); height: auto; margin: 0 auto; opacity: 0; transform: translateY(12px); animation: lxin 1.2s var(--lux) .15s forwards; }
+.intro-line { display: block; height: 1px; width: 0; margin: 22px auto 0; background: linear-gradient(90deg, transparent, var(--gold), transparent); animation: lxline 1.3s var(--lux) .45s forwards; }
+.intro-sub { margin: 16px 0 0; font: 500 11px var(--sans); letter-spacing: .3em; text-transform: uppercase; color: var(--gold); opacity: 0; animation: lxin 1s var(--lux) .75s forwards; }
+@keyframes lxin { to { opacity: 1; transform: none; } }
+@keyframes lxline { to { width: min(220px, 50vw); } }
+.no-intro .intro { display: none; }
+.intro-done .intro { opacity: 0; visibility: hidden; pointer-events: none; }
+/* 15+ gold ink */
+.heritage-num { -webkit-text-stroke: 0; background: none; color: inherit; line-height: 1; }
+.ink15 { display: block; width: 100%; max-width: 560px; height: auto; overflow: visible; }
+.ink15 text { font-family: var(--display); font-size: 460px; letter-spacing: -.03em; }
+.ink15 .plus { font-family: var(--serif); font-style: italic; font-size: 230px; }
+.ink15 .ink { fill: url(#g15); fill-opacity: 0; stroke: var(--gold-ink); stroke-width: 1.4; stroke-dasharray: 2400; stroke-dashoffset: 2400; stroke-linejoin: round; }
+.ink15 .sheen { fill: url(#s15); opacity: 0; transition: opacity .6s; mix-blend-mode: soft-light; }
+.ink15.drawn .ink { stroke-dashoffset: 0; fill-opacity: 1; transition: stroke-dashoffset 3.4s cubic-bezier(.55,.05,.25,1), fill-opacity 1.8s ease 2.6s, stroke-opacity 1.8s ease 3s; stroke-opacity: .55; }
+.ink15.lit .sheen { opacity: 1; }
+/* signature */
+.sig { margin-top: 30px; display: flex; flex-direction: column; gap: 2px; }
+.sig-name { font: 400 clamp(40px, 5vw, 58px)/1 'Mrs Saint Delafield', 'Brush Script MT', cursive; color: var(--gold-ink); display: inline-block; width: max-content; clip-path: inset(-20% 100% -40% 0); transition: clip-path 1.8s cubic-bezier(.55,.05,.3,1) .2s; padding-right: 10px; }
+.sig-names { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 28px; }
+.sig.on .sig-name { clip-path: inset(-20% -5% -40% 0); }
+.sig-name:nth-child(2) { transition-delay: 1.6s; }
+.sig-name:nth-child(3) { transition-delay: 3s; }
+@media (max-width: 520px) { .sig-names { gap: 2px 16px; flex-wrap: nowrap; } .sig-name { font-size: 33px; padding-right: 4px; } .sig-role { font-size: 9.5px; letter-spacing: .18em; } }
+.sig-role { font: 500 11px var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--muted); margin-left: 4px; opacity: 0; transform: translateY(6px); transition: opacity 1s var(--lux) 4.4s, transform 1s var(--lux) 4.4s; }
+.sig.on .sig-role { opacity: 1; transform: none; }
+/* ticker: pause on touch, tap a name */
+.ticker span { cursor: pointer; transition: color .4s; }
+.ticker span:hover { color: #0B1A10; }
+.ticker:hover .ticker-track, .ticker.hold .ticker-track { animation-play-state: paused; }
+/* product popup: loupe zoom */
+.dlg { --zx: 50%; --zy: 50%; }
+#dlg-img { transition: transform .9s var(--lux); transform-origin: var(--zx) var(--zy); cursor: zoom-in; }
+.dlg-zoom #dlg-img { transform: scale(1.9); cursor: zoom-out; }
+@media (pointer: fine) { .dlg-imgwrap:hover #dlg-img { transform: scale(1.6); } }
+.dlg-imgwrap { overflow: hidden; position: relative; }
+.dlg-imgwrap::after { content: "Tap to zoom"; position: absolute; left: 14px; bottom: 14px; padding: 6px 12px; border-radius: 999px; background: rgba(22,41,29,.82); color: var(--ivory); font: 500 11px var(--sans); letter-spacing: .12em; text-transform: uppercase; pointer-events: none; transition: opacity .5s; }
+@media (pointer: fine) { .dlg-imgwrap::after { content: "Hover to zoom"; } }
+.dlg-zoom .dlg-imgwrap::after, .dlg-imgwrap:hover::after { opacity: 0; }
+.dlg-best-ta { display: block; margin-top: 4px; font-size: .95em; color: var(--muted); }
+/* thank-you */
+.thanks { position: fixed; left: 50%; bottom: 92px; z-index: 120; width: min(460px, calc(100% - 28px)); transform: translate(-50%, 30px); opacity: 0; pointer-events: none; background: var(--green); color: var(--ivory); border: 1px solid rgba(205,174,98,.55); border-radius: 14px; padding: 22px 24px 20px; box-shadow: 0 30px 60px rgba(0,0,0,.35); transition: opacity .8s var(--lux), transform 1s var(--lux); }
+.thanks.on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+.thanks .eyebrow { color: var(--gold); }
+.thanks h4 { margin: 8px 0 6px; font: 400 28px/1.1 var(--display); }
+.thanks p { margin: 0; font-size: 14px; line-height: 1.6; color: rgba(244,239,227,.8); }
+.thanks button { position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(244,239,227,.25); background: none; color: var(--ivory); font-size: 18px; cursor: pointer; }
+.thanks .rule { display: block; width: 60px; height: 1px; background: var(--gold); margin: 14px 0 0; }
+@media (prefers-reduced-motion: reduce) { .ink15 .ink { stroke-dashoffset: 0; fill-opacity: 1; transition: none; } .sig-name { clip-path: none; } .sig-role { opacity: 1; transform: none; } }
 </style>
 </head>
 <body>
+<div class="intro" id="intro" aria-hidden="true"><div class="intro-in"><img src="images/logo-wordmark.svg" alt="" width="380" height="64"><span class="intro-line"></span><p class="intro-sub">Established 2011 · Sowcarpet, Chennai</p></div></div>
 <header class="site-head" id="head">
 <div class="wrap bar">
 <a class="brand" href="#top" aria-label="Vardhi Impex, home"><img decoding="async" src="images/logo-wordmark.svg" alt="vardhiimpex" width="190" height="32"></a>
@@ -706,12 +760,13 @@ dialog::backdrop { animation: lxfade .6s ease; }
 </section>
 <section class="heritage" aria-labelledby="heritage-title">
 <div class="wrap heritage-grid">
-<div class="heritage-num reveal" aria-hidden="true">15<span>+</span></div>
+<div class="heritage-num reveal" aria-hidden="true"><svg class="ink15" viewBox="-10 20 720 420" preserveAspectRatio="xMinYMid meet"><defs><linearGradient id="g15" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6CC88"/><stop offset=".55" stop-color="#CDAE62"/><stop offset="1" stop-color="#8A6A24"/></linearGradient><linearGradient id="s15" gradientUnits="userSpaceOnUse" x1="-420" y1="0" x2="-120" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/><animateTransform id="sh15" attributeName="gradientTransform" type="translate" from="0 0" to="1500 0" dur="2.6s" begin="indefinite" fill="freeze"/></linearGradient></defs><text class="ink" x="0" y="400">15<tspan class="plus" dx="10" dy="-215">+</tspan></text><text class="sheen" x="0" y="400">15<tspan class="plus" dx="10" dy="-215">+</tspan></text></svg></div>
 <div class="heritage-copy reveal">
 <p class="eyebrow">Our heritage</p>
 <h2 id="heritage-title">Established 2011. Fifteen years in the heart of Chennai’s grain trade</h2>
 <p>Vardhi Impex was established in 2011 on Varadha Muthiappan Street, Sowcarpet, the historic centre of Chennai’s grain and pulses trade. For over fifteen years we have supplied traders, retailers, hotels, caterers and food businesses with pulses that are inspected lot by lot, packed to exact weight and dispatched on time from Sowcarpet.</p>
 <p>Much of our business comes from customers who have trusted us for years, and from those they recommend. That trust is earned the same way every day: consistent quality, honest weight, fair market rates and clear communication on every order.</p>
+<div class="sig" aria-label="Founders: Mukesh, Chandrakant and Jayesh"><div class="sig-names"><span class="sig-name">Mukesh</span><span class="sig-name">Chandrakant</span><span class="sig-name">Jayesh</span></div><span class="sig-role">Founders · Vardhi Impex · Sowcarpet, Chennai</span></div>
 <div class="motto" role="note">
 <span class="motto-rule" aria-hidden="true"></span>
 <p class="motto-en" lang="en">15 years in Sowcarpet.<br>One quality. One promise.</p>
@@ -1320,7 +1375,7 @@ dialog::backdrop { animation: lxfade .6s ease; }
   var root = document.documentElement;
   // hero: wrap each headline line for the masked reveal
   document.querySelectorAll('.hero h1 .line').forEach(function (l) { var i = document.createElement('i'); while (l.firstChild) i.appendChild(l.firstChild); l.appendChild(i); });
-  requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add('v12-go'); }); });
+  if (root.classList.contains('no-intro')) requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add('v12-go'); }); });
   if (reduce) return;
   var hero = document.querySelector('.hero');
   // cursor light
@@ -1382,6 +1437,73 @@ dialog::backdrop { animation: lxfade .6s ease; }
     prev = v;
     var fr = fl && fl.querySelector('.fl-r'); if (fr) fr.textContent = (v === 1 ? 'bag' : 'bags') + ' · Review & send';
   }).observe(fn, { childList: true, characterData: true, subtree: true });
+})();
+</script>
+
+<script>
+/* ===== v13 · luxury touches ===== */
+(function () {
+  var root = document.documentElement, reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // intro: hold the logo, then open the site
+  if (!root.classList.contains('no-intro')) {
+    root.classList.remove('v12-go');
+    setTimeout(function () { root.classList.add('intro-done'); setTimeout(function () { root.classList.add('v12-go'); }, 250); }, 1650);
+  }
+  // 15+ drawn in gold ink, then a slow shine
+  var svg = document.querySelector('.ink15');
+  if (svg) {
+    var fit = function () { try { var b = svg.querySelector('.ink').getBBox(); if (b.width) svg.setAttribute('viewBox', (b.x - 6) + ' ' + (b.y - 6) + ' ' + (b.width + 12) + ' ' + (b.height + 12)); } catch (e) {} };
+    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(fit);
+    var shine = function () { var a = document.getElementById('sh15'); if (a && a.beginElement) { svg.classList.add('lit'); a.beginElement(); } };
+    var go = function () { if (svg.classList.contains('drawn')) return; fit(); svg.classList.add('drawn'); if (!reduce) { setTimeout(shine, 3900); setInterval(shine, 9000); } };
+    if (reduce || !('IntersectionObserver' in window)) go();
+    else { var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); setTimeout(go, 250); } }, { threshold: .35 }); io.observe(svg); }
+  }
+  // signature writes itself
+  var sig = document.querySelector('.sig');
+  if (sig) { if (reduce || !('IntersectionObserver' in window)) sig.classList.add('on'); else { var so = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { so.disconnect(); sig.classList.add('on'); } }, { threshold: .8 }); so.observe(sig); } }
+  // ticker: hold to pause, tap a name to open that product
+  var tk = document.querySelector('.ticker');
+  if (tk) {
+    var ht; tk.addEventListener('pointerdown', function () { clearTimeout(ht); tk.classList.add('hold'); });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (ev) { tk.addEventListener(ev, function () { clearTimeout(ht); ht = setTimeout(function () { tk.classList.remove('hold'); }, 1400); }); });
+    var map = {}; document.querySelectorAll('.card-btn').forEach(function (b) { var n = b.querySelector('.card-name'); if (n) { var t = n.textContent.trim().toLowerCase(); map[t] = b; map[t.replace(/\s*\(.*\)\s*$/, '')] = b; } });
+    tk.addEventListener('click', function (e) { var s = e.target.closest('span'); if (!s) return; var b = map[s.textContent.trim().toLowerCase()]; if (b) b.click(); });
+  }
+  // product popup: loupe zoom + Tamil "best for"
+  var TA = {"green-moong": "சுண்டல், முளைகட்டிய பயறு, கஞ்சி, பாயசம், குழம்பு", "moong-split": "கிச்சடி, பருப்பு, பெசரட்டு, சூப்", "chickpeas": "சோலே, சன்னா மசாலா, சாலட், ஹம்மஸ்", "desi-chana": "சுண்டல், கடலைக் கறி, வறுவல், நொறுக்குத்தீனி", "black-urad": "தால் மக்கனி, உளுந்து களி, கஞ்சி, மாவு", "urad-split": "இட்லி, தோசை மாவு, வடை, பருப்பு", "urad-white": "இட்லி, தோசை, மெது வடை, அப்பளம், தாளிப்பு", "white-peas": "ரக்டா, பட்டாணி சுண்டல், சாட், குழம்பு", "green-peas": "பட்டாணி குருமா, உசல், நொறுக்குத்தீனி, சுண்டல்", "raw-groundnut": "வறுவல், சட்னி, கடலை மிட்டாய், அவல், நொறுக்குத்தீனி", "double-beans": "குருமா, குழம்பு, பிரியாணி, சாலட்", "white-pea-beans": "பேக்டு பீன்ஸ், சூப், குழம்பு, சாலட்", "mochai": "மொச்சைக் குழம்பு, பொரியல், பிரியாணி, சுண்டல்", "red-masoor": "பருப்பு, சூப், சாம்பார், கிச்சடி", "black-masoor": "மசூர் பருப்பு, சூப், முளைகட்டிய பயறு, சாலட்", "red-kidney": "ராஜ்மா, சில்லி பீன்ஸ், சாலட், சூப்", "white-kidney": "ராஜ்மா, குழம்பு, சூப், சாலட்", "black-eye": "குழம்பு, சுண்டல், பொரியல், கறி", "red-eye": "குழம்பு, சுண்டல், கறி, சாலட்", "kollu": "கொள்ளு ரசம், துவையல், சுண்டல், சூப்", "urad-gundu": "இட்லி, தோசை மாவு, மெது வடை, அப்பளம்", "toor-dal": "சாம்பார், பருப்பு, தால் தட்கா, ரசம்", "moong-dal": "பொங்கல், பாயசம், கூட்டு, பருப்பு, நொறுக்குத்தீனி", "fried-gram": "சட்னி, மாவு உருண்டை, மிக்சர்", "jowar": "சோள ரொட்டி, மாவு, உப்புமா, கஞ்சி", "bajra": "கம்பங் கூழ், கம்பு ரொட்டி, மாவு, தோசை"};
+  var dlg = document.getElementById('dlg'), img = document.getElementById('dlg-img');
+  if (dlg && img) {
+    var wrap = document.createElement('div'); wrap.className = 'dlg-imgwrap'; img.parentNode.insertBefore(wrap, img); wrap.appendChild(img);
+    var box = dlg.querySelector('.dlg');
+    var setO = function (e) { var r = wrap.getBoundingClientRect(); box.style.setProperty('--zx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%'); box.style.setProperty('--zy', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%'); };
+    wrap.addEventListener('pointermove', setO);
+    wrap.addEventListener('click', function (e) { setO(e); dlg.classList.toggle('dlg-zoom'); });
+    var curK = null;
+    document.addEventListener('click', function (e) { var b = e.target.closest('.card-btn'); if (b) curK = b.dataset.k; }, true);
+    new MutationObserver(function () {
+      if (!dlg.open) { dlg.classList.remove('dlg-zoom'); return; }
+      var k = curK || ((img.getAttribute('src') || '').match(/images\/([\w-]+)\.jpg/) || [])[1];
+      var dd = document.getElementById('dlg-best'); if (!dd) return;
+      var old = dd.querySelector('.dlg-best-ta'); if (old) old.remove();
+      if (k && TA[k]) { var s = document.createElement('span'); s.className = 'dlg-best-ta'; s.lang = 'ta'; s.textContent = TA[k]; dd.appendChild(s); }
+    }).observe(dlg, { attributes: true, attributeFilter: ['open'] });
+  }
+  // thank-you note after the order list is sent
+  var send = document.getElementById('f-send');
+  if (send) {
+    var th = document.createElement('div'); th.className = 'thanks'; th.setAttribute('role', 'status');
+    th.innerHTML = '<button type="button" aria-label="Close">×</button><p class="eyebrow">Order list sent</p><h4>Thank you<span class="tn"></span>.</h4><p>Your order list has reached us on WhatsApp. Our team will reply shortly with today’s confirmed rate and your invoice.</p><span class="rule"></span>';
+    document.body.appendChild(th);
+    var tt; var hide = function () { th.classList.remove('on'); };
+    th.querySelector('button').onclick = hide;
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('#f-send') || e.defaultPrevented || send.classList.contains('is-off')) return;
+      var nm = (document.getElementById('f-name') || {}).value || '';
+      th.querySelector('.tn').textContent = nm.trim() ? ', ' + nm.trim() : '';
+      setTimeout(function () { th.classList.add('on'); clearTimeout(tt); tt = setTimeout(hide, 14000); }, 600);
+    });
+  }
 })();
 </script>
 </body>
