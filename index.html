@@ -1475,7 +1475,7 @@ html, body { overflow-x: clip; }
     var shine = function () { var a = document.getElementById('sh15'); if (a && a.beginElement) { svg.classList.add('lit'); a.beginElement(); } };
     var go = function () { if (svg.classList.contains('drawn')) return; fit(); svg.classList.add('drawn'); if (!reduce) { setTimeout(shine, 3900); setInterval(shine, 9000); } };
     if (reduce || !('IntersectionObserver' in window)) go();
-    else { var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); setTimeout(go, 250); } }, { threshold: .35 }); io.observe(svg); }
+    else { var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); setTimeout(go, 150); } }, { threshold: .12 }); io.observe(svg); }
   }
   // signature writes itself
   var sig = document.querySelector('.sig');
@@ -1551,7 +1551,7 @@ html, body { overflow-x: clip; }
   }
   function run() { var i = 0; (function next() { if (i >= items.length) { sig.classList.add('done'); return; } write(items[i++], next); })(); }
   var go = function () { (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { setTimeout(run, 200); }); };
-  if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); go(); } }, { threshold: .45 }); io.observe(sig); }
+  if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); go(); } }, { threshold: .3 }); io.observe(sig); }
   else finish();
   setTimeout(function () { if (!sig.classList.contains('done') && sig.getBoundingClientRect().top < innerHeight) {} }, 0);
 })();
